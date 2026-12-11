@@ -39,11 +39,23 @@ for (const slug of Object.keys(expected)) {
 }
 
 // --- 2) NIST StRD
+const NIST_URL = {
+  Norris: 'https://www.itl.nist.gov/div898/strd/lls/data/LINKS/DATA/Norris.dat',
+  SiRstv: 'https://www.itl.nist.gov/div898/strd/anova/SiRstv.dat',
+  AtmWtAg: 'https://www.itl.nist.gov/div898/strd/anova/AtmWtAg.dat',
+  Michelso: 'https://www.itl.nist.gov/div898/strd/univ/data/Michelso.dat',
+  NumAcc4: 'https://www.itl.nist.gov/div898/strd/univ/data/NumAcc4.dat',
+};
+const NIST_N = { Norris: 36, SiRstv: 25, AtmWtAg: 48, Michelso: 100, NumAcc4: 1001 };
 async function nist(name) {
-  const txt = await (await fetch(`https://www.itl.nist.gov/div898/strd/${name.startsWith('Norris') ? 'lls' : name === 'SiRstv' || name === 'AtmWtAg' ? 'anova' : 'univ'}/data/${name}.dat`)).text();
+  // Each StRD file says in its header which lines hold the data: "Data   (lines 61 to 1061)"
+  const txt = await (await fetch(NIST_URL[name])).text();
   const lines = txt.split(/\r?\n/);
-  const start = lines.findIndex((l) => /^\s*Data:/.test(l));
-  return lines.slice(start + 1).map((l) => l.trim()).filter((l) => l && /^[-\d.]/.test(l)).map((l) => l.split(/\s+/).map(Number));
+  const m = txt.match(/Data\s*\(lines?\s+(\d+)\s+to\s+(\d+)\)/i);
+  if (!m) throw new Error(`${name}: data line range not found`);
+  const rows = lines.slice(+m[1] - 1, +m[2]).map((l) => l.trim()).filter((l) => /^[-\d.]/.test(l)).map((l) => l.split(/\s+/).map(Number));
+  if (rows.length !== NIST_N[name]) throw new Error(`${name}: expected ${NIST_N[name]} observations, read ${rows.length}`);
+  return rows;
 }
 const cert = [];
 {
