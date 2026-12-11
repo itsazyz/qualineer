@@ -7,9 +7,16 @@ const BASE = 'https://qualineer54.vercel.app';
 const DEV = crypto.randomBytes(24).toString('hex');
 const ids = []; const report = { tools: {}, nist: [], defects: {} };
 const b64 = (s) => Buffer.from(s, 'utf8').toString('base64');
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+let throttled = 0;
 async function api(path, body) {
-  const t0 = Date.now();
-  const r = await fetch(BASE + path, { method: body ? 'POST' : 'GET', headers: { 'X-Device-Token': DEV, ...(body ? { 'Content-Type': 'application/json' } : {}) }, body: body ? JSON.stringify(body) : undefined });
+  let r, t0;
+  for (let attempt = 0; attempt < 8; attempt++) {  // the API limits requests per device: wait and retry on 429
+    t0 = Date.now();
+    r = await fetch(BASE + path, { method: body ? 'POST' : 'GET', headers: { 'X-Device-Token': DEV, ...(body ? { 'Content-Type': 'application/json' } : {}) }, body: body ? JSON.stringify(body) : undefined });
+    if (r.status !== 429) break;
+    throttled++; await sleep(15000);
+  }
   const txt = await r.text(); let j = null; try { j = JSON.parse(txt); } catch {}
   if (j?.id && path.endsWith('/run')) ids.push(j.id);
   return { status: r.status, ms: Date.now() - t0, j, txt: txt.slice(0, 200) };
@@ -93,8 +100,8 @@ const up = async (slug, filename, text, params = {}) => api(`/api/tools/${slug}/
 
 // --- cleanup
 let deleted = 0;
-for (const id of ids) { const r = await fetch(`${BASE}/api/results/${id}`, { method: 'DELETE', headers: { 'X-Device-Token': DEV } }); if (r.status === 204) deleted++; }
-report.cleanup = { created: ids.length, deleted };
+for (const id of ids) { let r; for (let a = 0; a < 8; a++) { r = await fetch(`${BASE}/api/results/${id}`, { method: 'DELETE', headers: { 'X-Device-Token': DEV } }); if (r.status !== 429) break; await sleep(15000); } if (r.status === 204) deleted++; }
+report.cleanup = { created: ids.length, deleted, throttled_retries: throttled };
 const toolsOk = Object.values(report.tools).filter((v) => v === 'ok').length;
 report.summary = { tools: `${toolsOk}/${Object.keys(report.tools).length}`, nist: `${report.nist.filter((x) => x.match).length}/${report.nist.length}`,
   defects: Object.fromEntries(Object.entries(report.defects).map(([k, v]) => [k, v.pass])) };
