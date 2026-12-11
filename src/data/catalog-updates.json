@@ -1,0 +1,319 @@
+{
+ "tools": [
+  {
+   "number": 4,
+   "slug": "flowchart",
+   "category": "flow_value",
+   "category_label": {
+    "en": "Process flow and value",
+    "ar": "تدفق العملية والقيمة"
+   },
+   "name": {
+    "en": "Flowchart",
+    "ar": "المخطط الانسيابي"
+   },
+   "description": {
+    "en": "Draws the steps, decisions and hand-offs of a process so everyone sees how work really flows.",
+    "ar": "يرسم خطوات العملية وقراراتها ونقاط التسليم فيها ليرى الجميع كيف يسير العمل فعليًا."
+   },
+   "when_to_use": {
+    "en": "When a process is unclear, inconsistent between people, or being redesigned.",
+    "ar": "عندما تكون العملية غير واضحة أو تختلف بين الأشخاص أو يجري إعادة تصميمها."
+   },
+   "data_requirements": {
+    "en": "The steps in the order they happen: what each one is, its type (start, step, yes/no decision, end), who does it, and where each decision's \"no\" answer leads. Times are optional.",
+    "ar": "الخطوات بالترتيب الذي تحدث به: ما هي كل خطوة، ونوعها (بداية أو خطوة أو قرار نعم/لا أو نهاية)، ومن يقوم بها، وإلى أين تؤدي الإجابة \"لا\" في كل قرار. الأزمنة اختيارية."
+   },
+   "guidance": {
+    "en": [
+     "Agree the start and end points.",
+     "List the steps in order with the team.",
+     "Add decisions, loops and hand-offs.",
+     "Walk the real process to check the chart, then mark waste and delays."
+    ],
+    "ar": [
+     "اتفقوا على نقطتي البداية والنهاية.",
+     "اسرد الخطوات بالترتيب مع الفريق.",
+     "أضف القرارات والحلقات ونقاط التسليم.",
+     "امشِ في العملية الحقيقية للتحقق من المخطط، ثم حدّد الهدر والتأخير."
+    ]
+   },
+   "status": "working",
+   "engine_kind": "worksheet",
+   "inputs_schema": {
+    "columns": [
+     {
+      "key": "step",
+      "label": {
+       "en": "Step or question",
+       "ar": "الخطوة أو السؤال"
+      },
+      "type": "string",
+      "required": true,
+      "help": {
+       "en": "What happens, in a few words. For a decision, write it as a yes/no question.",
+       "ar": "ما الذي يحدث، بكلمات قليلة. للقرار اكتبه كسؤال إجابته نعم أو لا."
+      },
+      "aliases": [
+       "activity",
+       "task",
+       "action",
+       "box",
+       "name",
+       "description",
+       "النشاط",
+       "المهمة",
+       "الإجراء",
+       "الخطوة",
+       "الوصف"
+      ]
+     },
+     {
+      "key": "kind",
+      "label": {
+       "en": "Type",
+       "ar": "النوع"
+      },
+      "type": "select",
+      "required": false,
+      "help": {
+       "en": "Start, Step, Decision or End. Blank means Step.",
+       "ar": "بداية أو خطوة أو قرار أو نهاية. الفارغ يعني خطوة."
+      },
+      "default": "process",
+      "options": [
+       {
+        "value": "start",
+        "label": {
+         "en": "Start",
+         "ar": "بداية"
+        }
+       },
+       {
+        "value": "process",
+        "label": {
+         "en": "Step",
+         "ar": "خطوة"
+        }
+       },
+       {
+        "value": "decision",
+        "label": {
+         "en": "Decision (yes/no question)",
+         "ar": "قرار (سؤال نعم/لا)"
+        }
+       },
+       {
+        "value": "end",
+        "label": {
+         "en": "End",
+         "ar": "نهاية"
+        }
+       }
+      ],
+      "aliases": [
+       "shape",
+       "type",
+       "symbol",
+       "الشكل",
+       "النوع"
+      ]
+     },
+     {
+      "key": "owner",
+      "label": {
+       "en": "Who does it",
+       "ar": "من يقوم بها"
+      },
+      "type": "string",
+      "required": false,
+      "aliases": [
+       "role",
+       "department",
+       "responsible",
+       "team",
+       "actor",
+       "swimlane",
+       "الدور",
+       "القسم",
+       "المسؤول",
+       "الفريق",
+       "الجهة"
+      ]
+     },
+     {
+      "key": "next",
+      "label": {
+       "en": "Then go to",
+       "ar": "ثم انتقل إلى"
+      },
+      "type": "string",
+      "required": false,
+      "help": {
+       "en": "Leave blank to continue to the next row. For a decision, this is where \"yes\" goes.",
+       "ar": "اتركه فارغًا للانتقال إلى الصف التالي. في القرار هو مسار الإجابة \"نعم\"."
+      },
+      "aliases": [
+       "next step",
+       "goes to",
+       "yes",
+       "if yes",
+       "الخطوة التالية",
+       "التالي",
+       "نعم",
+       "إذا نعم"
+      ]
+     },
+     {
+      "key": "no_next",
+      "label": {
+       "en": "If no, go to",
+       "ar": "إذا كانت الإجابة لا، انتقل إلى"
+      },
+      "type": "string",
+      "required": false,
+      "help": {
+       "en": "Decisions only: the step the \"no\" answer leads to.",
+       "ar": "للقرارات فقط: الخطوة التي تؤدي إليها الإجابة \"لا\"."
+      },
+      "aliases": [
+       "no",
+       "if no",
+       "else",
+       "otherwise",
+       "لا",
+       "إذا لا",
+       "وإلا"
+      ]
+     },
+     {
+      "key": "duration",
+      "label": {
+       "en": "Time (min)",
+       "ar": "الزمن (دقيقة)"
+      },
+      "type": "number",
+      "required": false,
+      "min": 0,
+      "aliases": [
+       "time",
+       "minutes",
+       "duration",
+       "min",
+       "الوقت",
+       "المدة",
+       "دقائق"
+      ]
+     }
+    ],
+    "params": [],
+    "min_rows": 3,
+    "example": {
+     "rows": [
+      {
+       "step": "Material arrives at receiving",
+       "kind": "Start",
+       "owner": "Warehouse",
+       "duration": 5
+      },
+      {
+       "step": "Check delivery note against PO",
+       "kind": "Step",
+       "owner": "Warehouse",
+       "duration": 10
+      },
+      {
+       "step": "Documents complete?",
+       "kind": "Decision (yes/no question)",
+       "owner": "Warehouse",
+       "next": "Take a sample",
+       "no_next": "Ask supplier for missing documents"
+      },
+      {
+       "step": "Ask supplier for missing documents",
+       "kind": "Step",
+       "owner": "Procurement",
+       "next": "Check delivery note against PO",
+       "duration": 60
+      },
+      {
+       "step": "Take a sample",
+       "kind": "Step",
+       "owner": "Quality",
+       "duration": 15
+      },
+      {
+       "step": "Sample within specification?",
+       "kind": "Decision (yes/no question)",
+       "owner": "Quality",
+       "next": "Release lot to stock",
+       "no_next": "Quarantine lot and raise NCR"
+      },
+      {
+       "step": "Quarantine lot and raise NCR",
+       "kind": "Step",
+       "owner": "Quality",
+       "next": "Lot closed",
+       "duration": 20
+      },
+      {
+       "step": "Release lot to stock",
+       "kind": "Step",
+       "owner": "Warehouse",
+       "duration": 10
+      },
+      {
+       "step": "Lot closed",
+       "kind": "End"
+      }
+     ],
+     "params": {}
+    }
+   },
+   "outputs_schema": {
+    "modes": [
+     "success",
+     "failed_validation"
+    ],
+    "sections": [
+     "metrics",
+     "tables",
+     "charts",
+     "insights"
+    ],
+    "metric": {
+     "key": "string",
+     "label": "L10n",
+     "value": "number|string",
+     "unit": "string?"
+    },
+    "table": {
+     "key": "string",
+     "title": "L10n",
+     "columns": "[{key,label}]",
+     "rows": "[object]"
+    },
+    "chart": {
+     "key": "string",
+     "title": "L10n",
+     "figures": {
+      "en": "plotly",
+      "ar": "plotly"
+     }
+    },
+    "insight": {
+     "id": "string",
+     "severity": "info|positive|warning|critical",
+     "text": "L10n"
+    }
+   },
+   "accepted_formats": [
+    "csv",
+    "tsv",
+    "xlsx",
+    "json"
+   ],
+   "engine_version": "1.0.0"
+  }
+ ]
+}

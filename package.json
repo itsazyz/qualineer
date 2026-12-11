@@ -1,0 +1,34 @@
+{
+  "name": "qualineer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Qualineer — bilingual quality-engineering tools that run real analysis (ISO 10009:2024).",
+  "scripts": {
+    "dev": "next dev -p 43154",
+    "dev:api": "node scripts/api.mjs serve",
+    "setup:api": "node scripts/api.mjs setup",
+    "test:api": "node scripts/api.mjs test",
+    "catalog": "node scripts/api.mjs catalog",
+    "build": "next build",
+    "start": "next start -p 43154",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "16.4.3",
+    "plotly.js-dist-min": "^3.7.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "^4",
+    "@types/node": "^20",
+    "@types/plotly.js-dist-min": "^2.3.4",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.3",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}

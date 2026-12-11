@@ -1,0 +1,723 @@
+@import "tailwindcss";
+@source not "../../backend";
+@source not "../../api";
+@source not "../../docs";
+
+/* Qualineer design tokens — see design-system/MASTER.md */
+:root {
+  color-scheme: light;
+  --q-bg: #f7f8f5;
+  --q-surface: #ffffff;
+  --q-surface-2: #eff3ef;
+  --q-ink: #13201a;
+  --q-ink-2: #3a4740;
+  --q-muted: #5c6862;
+  --q-line: #dfe4e0;
+  --q-line-strong: #c5cec8;
+  --q-control: #7f8a84;
+  --q-accent: #0e6b4a;
+  --q-accent-strong: #0a5539;
+  --q-accent-soft: #e3f1ea;
+  --q-on-accent: #ffffff;
+  --q-signal: #a3500b;
+  --q-warn: #8a4409;
+  --q-warn-soft: #fdf3e6;
+  --q-danger: #b42318;
+  --q-danger-soft: #fdf0ee;
+  --q-info: #2b5c8f;
+  --q-info-soft: #eaf1f8;
+  --q-focus: #0e6b4a;
+  --q-deep: #0f2a1f;
+  --q-grid: rgb(14 107 74 / 0.075);
+  --q-grid-fine: rgb(14 107 74 / 0.035);
+  --q-radius: 8px;
+  --q-radius-lg: 12px;
+  --q-radius-xl: 16px;
+  --q-shadow-raise: 0 1px 2px rgb(19 32 26 / 0.05), 0 10px 28px -14px rgb(19 32 26 / 0.22);
+  --q-ease: cubic-bezier(0.2, 0, 0, 1);
+  --q-header-h: 4rem;
+
+  --q-cat-statistical: #2b5c8f;
+  --q-cat-root_cause: #b4441f;
+  --q-cat-planning: #8a6a00;
+  --q-cat-strategic: #4f5d75;
+  --q-cat-design_risk: #9c3d54;
+  --q-cat-lean_ci: #0e6b4a;
+  --q-cat-customer: #0f7c86;
+  --q-cat-flow_value: #8b5e3c;
+
+  --q-bar-muted: #b7c3bb;
+  --q-on-solid: #ffffff;
+}
+
+/* Dark theme. The theme script in the layout resolves "same as device" to light or dark before first paint. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --q-bg: #0d1411;
+  --q-surface: #141d19;
+  --q-surface-2: #1b2621;
+  --q-ink: #e6eee9;
+  --q-ink-2: #bccac2;
+  --q-muted: #91a199;
+  --q-line: #26332d;
+  --q-line-strong: #35453d;
+  --q-control: #62736a;
+  --q-accent: #3fae7f;
+  --q-accent-strong: #74d3a7;
+  --q-accent-soft: #163a2b;
+  --q-on-accent: #06130d;
+  --q-signal: #e6964b;
+  --q-warn: #f0aa60;
+  --q-warn-soft: #362716;
+  --q-danger: #f3897d;
+  --q-danger-soft: #3b1d1a;
+  --q-info: #8fbbe9;
+  --q-info-soft: #16283a;
+  --q-focus: #74d3a7;
+  --q-deep: #08100c;
+  --q-grid: rgb(116 211 167 / 0.06);
+  --q-grid-fine: rgb(116 211 167 / 0.028);
+  --q-shadow-raise: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 30px -14px rgb(0 0 0 / 0.75);
+
+  --q-cat-statistical: #84b4e8;
+  --q-cat-root_cause: #f0956f;
+  --q-cat-planning: #e2c35e;
+  --q-cat-strategic: #aab6cc;
+  --q-cat-design_risk: #ec8ea7;
+  --q-cat-lean_ci: #62c997;
+  --q-cat-customer: #5ccad4;
+  --q-cat-flow_value: #d6a37c;
+
+  --q-bar-muted: #3d4c45;
+  --q-on-solid: #06130d;
+}
+
+@theme inline {
+  --color-bg: var(--q-bg);
+  --color-surface: var(--q-surface);
+  --color-surface-2: var(--q-surface-2);
+  --color-ink: var(--q-ink);
+  --color-ink-2: var(--q-ink-2);
+  --color-muted: var(--q-muted);
+  --color-line: var(--q-line);
+  --color-line-strong: var(--q-line-strong);
+  --color-control: var(--q-control);
+  --color-accent: var(--q-accent);
+  --color-accent-strong: var(--q-accent-strong);
+  --color-accent-soft: var(--q-accent-soft);
+  --color-on-accent: var(--q-on-accent);
+  --color-on-solid: var(--q-on-solid);
+  --color-signal: var(--q-signal);
+  --color-warn: var(--q-warn);
+  --color-warn-soft: var(--q-warn-soft);
+  --color-danger: var(--q-danger);
+  --color-danger-soft: var(--q-danger-soft);
+  --color-info: var(--q-info);
+  --color-info-soft: var(--q-info-soft);
+  --color-deep: var(--q-deep);
+  --radius-q: var(--q-radius);
+  --radius-q-lg: var(--q-radius-lg);
+  --radius-q-xl: var(--q-radius-xl);
+  --font-sans: var(--font-plex), var(--font-plex-ar), "Segoe UI", Tahoma, sans-serif;
+  --font-arabic: var(--font-plex-ar), var(--font-plex), Tahoma, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+
+/* ---------- Base ---------- */
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--q-header-h) + 16px);
+}
+
+/* Arabic reads smaller than Latin at the same size: scale every rem by ~1px. */
+html[lang="ar"] {
+  font-size: 106.25%;
+}
+
+body {
+  background: var(--q-bg);
+  color: var(--q-ink);
+  transition: background-color 200ms var(--q-ease), color 200ms var(--q-ease);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+}
+
+html[lang="ar"] body {
+  font-family: var(--font-arabic);
+  line-height: 1.8;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+  line-height: 1.2;
+}
+
+html[lang="ar"] h1,
+html[lang="ar"] h2,
+html[lang="ar"] h3 {
+  line-height: 1.4;
+}
+
+html[lang="en"] h1 {
+  letter-spacing: -0.015em;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+:focus-visible {
+  outline: 2px solid var(--q-focus);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--q-accent-soft);
+  color: var(--q-ink);
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* ---------- Components ---------- */
+
+@layer components {
+  .q-card {
+    background: var(--q-surface);
+    border: 1px solid var(--q-line);
+    border-radius: var(--q-radius-lg);
+  }
+
+  /* Whole-card links and selectable cards */
+  .q-card-link {
+    transition:
+      border-color 150ms var(--q-ease),
+      box-shadow 150ms var(--q-ease);
+  }
+  .q-card-link:hover {
+    border-color: var(--q-line-strong);
+    box-shadow: var(--q-shadow-raise);
+  }
+
+  .q-panel {
+    background: var(--q-surface);
+    border: 1px solid var(--q-line);
+    border-radius: var(--q-radius-xl);
+    box-shadow: var(--q-shadow-raise);
+  }
+
+  .q-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding-inline: 1.125rem;
+    border: 1px solid transparent;
+    border-radius: var(--q-radius);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color 150ms var(--q-ease),
+      border-color 150ms var(--q-ease),
+      color 150ms var(--q-ease),
+      transform 150ms var(--q-ease);
+  }
+  .q-btn:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+  .q-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  .q-btn-sm {
+    min-height: 40px;
+    padding-inline: 0.875rem;
+    font-size: 0.875rem;
+  }
+  .q-btn-lg {
+    min-height: 52px;
+    padding-inline: 1.5rem;
+    font-size: 1rem;
+  }
+  .q-btn-primary {
+    background: var(--q-accent);
+    color: var(--q-on-accent);
+  }
+  .q-btn-primary:hover:not(:disabled) {
+    background: var(--q-accent-strong);
+  }
+  .q-btn-secondary {
+    background: var(--q-surface);
+    color: var(--q-ink);
+    border-color: var(--q-line-strong);
+  }
+  .q-btn-secondary:hover:not(:disabled) {
+    border-color: var(--q-accent);
+    color: var(--q-accent-strong);
+  }
+  .q-btn-ghost {
+    color: var(--q-accent-strong);
+    padding-inline: 0.75rem;
+  }
+  .q-btn-ghost:hover:not(:disabled) {
+    background: var(--q-accent-soft);
+  }
+
+  .q-input {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.55rem 0.8rem;
+    background: var(--q-surface);
+    border: 1px solid var(--q-control);
+    border-radius: var(--q-radius);
+    color: var(--q-ink);
+    transition:
+      border-color 150ms var(--q-ease),
+      box-shadow 150ms var(--q-ease);
+  }
+  .q-input::placeholder {
+    color: var(--q-muted);
+    opacity: 1;
+  }
+  .q-input:hover:not(:focus):not(:disabled) {
+    border-color: var(--q-ink-2);
+  }
+  .q-input:focus {
+    border-color: var(--q-accent);
+    outline: none;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--q-accent) 22%, transparent);
+  }
+  .q-input:focus-visible {
+    outline: none;
+  }
+  .q-input[aria-invalid="true"] {
+    border-color: var(--q-danger);
+  }
+  textarea.q-input {
+    line-height: 1.6;
+    resize: vertical;
+  }
+
+  .q-label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    margin-block-end: 0.4rem;
+  }
+  .q-help {
+    color: var(--q-muted);
+    font-size: 0.875rem;
+  }
+
+  /* Informational label above a heading (tool number, context). Sentence case, never tracked. */
+  .q-eyebrow {
+    color: var(--q-accent-strong);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  .q-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 36px;
+    padding-inline: 0.8rem;
+    border: 1px solid var(--q-line-strong);
+    border-radius: 999px;
+    background: var(--q-surface);
+    color: var(--q-ink-2);
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+      background-color 150ms var(--q-ease),
+      border-color 150ms var(--q-ease),
+      color 150ms var(--q-ease);
+  }
+  .q-chip:hover {
+    border-color: var(--q-accent);
+    color: var(--q-ink);
+  }
+  .q-chip[aria-pressed="true"] {
+    background: var(--q-ink);
+    border-color: var(--q-ink);
+    color: var(--q-bg);
+  }
+  .q-chip .q-chip-count {
+    color: var(--q-muted);
+    font-size: 0.8125rem;
+  }
+  .q-chip[aria-pressed="true"] .q-chip-count {
+    color: color-mix(in srgb, var(--q-bg) 72%, transparent);
+  }
+
+  .q-tag {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    padding-inline: 0.6rem;
+    border-radius: 6px;
+    background: var(--q-surface-2);
+    color: var(--q-ink-2);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  .q-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+  .q-table th,
+  .q-table td {
+    border-block-end: 1px solid var(--q-line);
+    padding: 0.6rem 0.85rem;
+    text-align: start;
+    vertical-align: top;
+  }
+  .q-table th {
+    background: var(--q-surface-2);
+    color: var(--q-ink-2);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    position: sticky;
+    top: 0;
+  }
+  .q-table tbody tr:last-child td {
+    border-block-end: 0;
+  }
+  .q-table tbody tr:hover td {
+    background: color-mix(in srgb, var(--q-surface-2) 55%, transparent);
+  }
+
+  .q-prose {
+    max-width: 68ch;
+  }
+  .q-prose h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-block: 2.5rem 0.75rem;
+  }
+  .q-prose p,
+  .q-prose li {
+    color: var(--q-ink-2);
+    margin-block-end: 0.85rem;
+  }
+  .q-prose ul {
+    list-style: disc;
+    padding-inline-start: 1.25rem;
+  }
+  .q-prose a {
+    color: var(--q-accent-strong);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .q-section {
+    padding-block: clamp(3rem, 6vw, 5.5rem);
+  }
+
+  .q-link {
+    color: var(--q-accent-strong);
+    font-weight: 600;
+    text-underline-offset: 4px;
+  }
+  .q-link:hover {
+    text-decoration: underline;
+  }
+
+  /* Header navigation: current page gets a primary rule under the label. */
+  .q-nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.5rem;
+    padding-inline: 0.75rem;
+    border-radius: var(--q-radius);
+    color: var(--q-ink-2);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    transition: color 150ms var(--q-ease), background-color 150ms var(--q-ease);
+  }
+  .q-nav-link:hover {
+    color: var(--q-ink);
+    background: var(--q-surface-2);
+  }
+  .q-nav-link[aria-current="page"] {
+    color: var(--q-accent-strong);
+    font-weight: 600;
+  }
+  .q-nav-link[aria-current="page"]::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0.75rem;
+    inset-block-end: -0.75rem;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--q-accent);
+  }
+}
+
+/* ---------- Drafting paper + control limits (home hero only) ---------- */
+
+.q-graph {
+  background-color: var(--q-bg);
+  background-image:
+    linear-gradient(var(--q-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--q-grid) 1px, transparent 1px),
+    linear-gradient(var(--q-grid-fine) 1px, transparent 1px),
+    linear-gradient(90deg, var(--q-grid-fine) 1px, transparent 1px);
+  background-size:
+    96px 96px,
+    96px 96px,
+    16px 16px,
+    16px 16px;
+  background-position: center top;
+}
+
+.q-limits {
+  position: relative;
+  isolation: isolate;
+}
+/* Dashed UCL/LCL across the hero, only where the two-column layout keeps them clear of the text. */
+@media (min-width: 1024px) {
+  .q-limits::before,
+  .q-limits::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    height: 0;
+    border-top: 1.5px dashed color-mix(in srgb, var(--q-signal) 45%, transparent);
+    z-index: -1;
+    pointer-events: none;
+  }
+  .q-limits::before {
+    top: 7%;
+  }
+  .q-limits::after {
+    bottom: 7%;
+  }
+}
+
+/* Four-step process: a track between the step points fills as the section scrolls through the viewport. */
+.q-process {
+  position: relative;
+}
+.q-process > li {
+  position: relative;
+}
+.q-track {
+  position: absolute;
+  z-index: 0;
+  border-radius: 2px;
+  background: var(--q-line-strong);
+  overflow: hidden;
+  pointer-events: none;
+}
+.q-track-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--q-accent);
+  transform: scaleX(var(--p, 0));
+  transform-origin: var(--origin, left) center;
+  transition: transform 120ms linear;
+}
+.q-track[data-axis="y"] .q-track-fill {
+  transform: scaleY(var(--p, 0));
+  transform-origin: center top;
+}
+.q-step-node {
+  transition:
+    background-color 260ms var(--q-ease),
+    color 260ms var(--q-ease),
+    border-color 260ms var(--q-ease),
+    transform 260ms var(--q-ease),
+    box-shadow 260ms var(--q-ease);
+}
+.q-step-node[data-on="true"] {
+  background: var(--q-accent);
+  border-color: var(--q-accent);
+  color: var(--q-on-accent);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--q-accent) 18%, transparent);
+}
+.q-step-text {
+  transition: opacity 300ms var(--q-ease);
+}
+.q-motion [data-live="true"] .q-step-text[data-on="false"] {
+  opacity: 0.55;
+}
+
+/* Section reveal while scrolling. Content is hidden only once the motion script is running (html.q-motion). */
+.q-motion .q-reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 560ms var(--q-ease),
+    transform 560ms var(--q-ease);
+  transition-delay: calc(var(--d, 0) * 70ms);
+}
+.q-motion .q-reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* AI reading */
+.q-ai-card {
+  border-color: color-mix(in srgb, var(--q-accent) 30%, var(--q-line));
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--q-accent-soft) 55%, transparent), transparent 120px),
+    var(--q-surface);
+}
+.q-ai-pulse {
+  position: relative;
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--q-accent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .q-ai-pulse::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--q-accent);
+    animation: q-ping 1.2s var(--q-ease) infinite;
+  }
+}
+@keyframes q-ping {
+  from {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+/* Solid status badges (ResultsView: bg-* with white text) keep readable text on the lighter dark-theme fills. */
+:root[data-theme="dark"] :is(.bg-danger, .bg-warn, .bg-accent, .bg-info).text-white {
+  color: var(--q-on-solid);
+}
+
+/* Home Pareto preview: the grey "useful many" bars follow the theme. */
+rect.q-bar[fill="#B7C3BB"] {
+  fill: var(--q-bar-muted);
+}
+
+/* Category coding bar on catalog cards */
+.q-cat-bar {
+  border-inline-start: 4px solid var(--q-cat, var(--q-line-strong));
+}
+
+/* ---------- Loading ---------- */
+
+.q-skeleton {
+  background: linear-gradient(90deg, var(--q-surface-2) 25%, var(--q-line) 37%, var(--q-surface-2) 63%);
+  background-size: 400% 100%;
+  animation: q-shimmer 1.4s ease infinite;
+  border-radius: var(--q-radius);
+}
+
+@keyframes q-shimmer {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0 50%;
+  }
+}
+
+/* ---------- The one load moment: hero Pareto draws itself ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .q-bar {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: q-grow 700ms var(--q-ease) both;
+    animation-delay: calc(var(--i, 0) * 45ms + 120ms);
+  }
+  .q-cum {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: q-draw 900ms var(--q-ease) 700ms both;
+  }
+  .q-cum-dot {
+    animation: q-pop 260ms var(--q-ease) both;
+    animation-delay: calc(var(--i, 0) * 80ms + 760ms);
+  }
+  .q-limit-line {
+    animation: q-pop 400ms ease-out 1500ms both;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@keyframes q-grow {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@keyframes q-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes q-pop {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .q-skeleton {
+    animation: none;
+  }
+  .q-track-fill {
+    transition: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+  /* Toned down, not removed: sections fade in without moving; step states change colour gently. */
+  .q-motion .q-reveal {
+    transform: none;
+    transition-property: opacity !important;
+    transition-duration: 380ms !important;
+  }
+  .q-process .q-step-node,
+  .q-process .q-step-text {
+    transition-duration: 220ms !important;
+  }
+  /* Hero Pareto: the bars fade in one after another instead of growing. */
+  .q-bar,
+  .q-cum,
+  .q-cum-dot {
+    animation: q-pop 500ms ease-out both;
+    animation-delay: calc(var(--i, 0) * 45ms + 120ms);
+  }
+}
