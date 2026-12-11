@@ -7,7 +7,7 @@ from collections import OrderedDict
 import numpy as np
 
 from . import figures as F
-from .base import Field, L, Result, ToolSpec, ValidationFailed, err, fail, fmt, opt
+from .base import Field, L, Result, ToolSpec, ValidationFailed, err, fail, fmt, opt, r6
 
 # d2 and d3 for subgroup sizes 2..25 (ASTM / AIAG SPC manual tables)
 D2 = {2: 1.128, 3: 1.693, 4: 2.059, 5: 2.326, 6: 2.534, 7: 2.704, 8: 2.847, 9: 2.970, 10: 3.078, 11: 3.173, 12: 3.258,
@@ -196,15 +196,15 @@ def run_variables(rows: list[dict], params: dict, ctx: dict) -> Result:
         rules = [str(rn) for rn, idx in hits.items() if i in idx]
         if lab in sec_by_label and sec_labels.index(lab) in sec_flagged:
             rules.append("R1*")
-        rows_out.append({"subgroup": lab, "value": round(x[i], 6), "secondary": round(sec_by_label[lab], 6) if lab in sec_by_label else None,
+        rows_out.append({"subgroup": lab, "value": r6(x[i]), "secondary": r6(sec_by_label[lab]) if lab in sec_by_label else None,
                          "signal": ", ".join(rules) if rules else ""})
     res.table("points", L("Plotted points", "النقاط المرسومة"), [
         ("subgroup", L("Subgroup", "المجموعة")), ("value", main_name), ("secondary", sec_name), ("signal", L("Rules triggered", "القواعد المنطبقة")),
     ], rows_out)
     res.table("limits", L("Control limits", "حدود التحكم"), [
         ("chart", L("Chart", "المخطط")), ("lcl", L("LCL", "الحد الأدنى")), ("cl", L("CL", "الخط المركزي")), ("ucl", L("UCL", "الحد الأعلى")),
-    ], [{"chart": main_name, "lcl": round(lcl[0], 6), "cl": round(cl, 6), "ucl": round(ucl[0], 6)},
-        {"chart": sec_name, "lcl": round(sec_lcl[0], 6), "cl": round(sec_cl, 6), "ucl": round(sec_ucl[0], 6)}])
+    ], [{"chart": main_name, "lcl": r6(lcl[0]), "cl": r6(cl), "ucl": r6(ucl[0])},
+        {"chart": sec_name, "lcl": r6(sec_lcl[0]), "cl": r6(sec_cl), "ucl": r6(sec_ucl[0])}])
 
     res.chart("main", main_name, lambda lang: _control_figure(lang, labels, x, cl, ucl, lcl, flagged, main_name[lang]))
     res.chart("secondary", sec_name, lambda lang: _control_figure(lang, sec_labels, sec_vals, sec_cl, sec_ucl, sec_lcl, sec_flagged, sec_name[lang]))
@@ -285,8 +285,8 @@ def run_attributes(rows: list[dict], params: dict, ctx: dict) -> Result:
     res.table("points", L("Plotted points", "النقاط المرسومة"), [
         ("label", L("Sample", "العينة")), ("defects", L("Count", "العدد")), ("n", L("Sample size", "حجم العينة")),
         ("value", yname), ("lcl", L("LCL", "الحد الأدنى")), ("ucl", L("UCL", "الحد الأعلى")), ("signal", L("Signal", "إشارة")),
-    ], [{"label": labels[i], "defects": d[i], "n": ns[i] or None, "value": round(y[i], 6), "lcl": round(lcl[i], 6),
-         "ucl": round(ucl[i], 6), "signal": L("Yes", "نعم") if i in flagged else ""} for i in range(k)])
+    ], [{"label": labels[i], "defects": d[i], "n": ns[i] or None, "value": r6(y[i]), "lcl": r6(lcl[i]),
+         "ucl": r6(ucl[i]), "signal": L("Yes", "نعم") if i in flagged else ""} for i in range(k)])
     res.chart("main", yname, lambda lang: _control_figure(lang, labels, y, cl, ucl, lcl, flagged, yname[lang]))
     _signals_insights(res, hits, labels, yname)
     if not flagged:

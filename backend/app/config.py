@@ -41,13 +41,14 @@ def _default_database_url() -> str:
 
 class Settings:
     app_name = "Qualineer"
-    version = "1.0.0"
+    version = "1.1.0"
     environment = os.getenv("QUALINEER_ENV", "development")
     database_url = os.getenv("DATABASE_URL") or _default_database_url()
     secret_key = os.getenv("QUALINEER_SECRET_KEY", "qualineer-local-development-pepper")
     cors_origins = [o.strip() for o in os.getenv("CORS_ORIGINS", "http://localhost:43154,http://127.0.0.1:43154").split(",") if o.strip()]
 
-    max_upload_bytes = _int("MAX_UPLOAD_BYTES", 5 * 1024 * 1024)
+    # 3 MB: the upload travels base64-encoded inside a JSON request, and the platform caps requests at 4.5 MB
+    max_upload_bytes = _int("MAX_UPLOAD_BYTES", 3 * 1024 * 1024)
     max_request_bytes = _int("MAX_REQUEST_BYTES", 9 * 1024 * 1024)
     max_rows = _int("MAX_ROWS", 20000)
     allowed_upload_ext = {".csv", ".tsv", ".txt", ".xlsx", ".json"}

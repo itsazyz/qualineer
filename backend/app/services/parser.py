@@ -370,6 +370,52 @@ def _finalise(rows: list[list[str]], fmt: str, *, delimiter=None, encoding=None,
     return table
 
 
+_INT_PART = re.compile(r"^[+\-−]?\d+$")
+_FRACTION_PART = re.compile(r"^\d+$")
+
+
+def _decimal_comma_column(rows: list[list[str]]) -> tuple[str, int]:
+    """Recognises one column of numbers whose unquoted comma a CSV reader takes as a column separator, so that
+    "9,96" becomes two columns ("9" and "96") and is read silently as a wrong number.
+
+    Returns (verdict, n), n being the number of split rows:
+    * "decimal": one column of decimal numbers (9,96 = 9.96) — fraction parts not all three digits long, or an
+      integer part that a thousands separator cannot have ("0,998");
+    * "thousands": one column whose commas are thousands separators (1,200 = 1200) — every fraction part is three
+      digits and the file clearly has one column (a one-cell header, or rows without a comma);
+    * "ambiguous": every row has the pattern but nothing decides between one column and two;
+    * "": the file does not have the pattern.
+    """
+    filled = [r for r in rows if any(c.strip() for c in r)]
+    if len(filled) < 3:
+        return "", 0
+    header = None
+    if len(filled[0]) == 1 and filled[0][0].strip() and not looks_numeric(filled[0][0]):
+        header, filled = filled[0], filled[1:]
+    split = [(r[0].strip(), r[1].strip()) for r in filled if len(r) == 2]
+    single = [r[0].strip() for r in filled if len(r) == 1]
+    if len(split) < 3 or len(split) + len(single) != len(filled):
+        return "", 0
+    if not all(_INT_PART.match(a) and _FRACTION_PART.match(b) for a, b in split):
+        return "", 0
+    if single and not all(_INT_PART.match(v) for v in single):
+        return "", 0
+    one_column = header is not None or bool(single)
+    lengths = {len(b) for _, b in split}
+    digits = [a.lstrip("+-−") for a, _ in split]
+    not_thousands = any(d.startswith("0") or len(d) > 3 for d in digits) or any(len(v.lstrip("+-−")) > 3 for v in single)
+    if lengths == {3} and not not_thousands:
+        return ("thousands", len(split)) if one_column else ("ambiguous", len(split))
+    if lengths == {3}:
+        return "decimal", len(split)
+    leading_zero = any(b.startswith("0") and len(b) > 1 for _, b in split)
+    if one_column or leading_zero:
+        return "decimal", len(split)
+    if len(lengths) == 1 and lengths <= {2}:
+        return "ambiguous", len(split)
+    return "", 0
+
+
 def parse_text(text: str, *, has_header: bool | None = None, delimiter: str | None = None,
                hint_words: set[str] | None = None, encoding: str | None = None) -> ParsedTable:
     text = text.replace("﻿", "").replace("\r\n", "\n").replace("\r", "\n")
@@ -386,6 +432,32 @@ def parse_text(text: str, *, has_header: bool | None = None, delimiter: str | No
                         "ar": "كان كل سطر محاطًا بعلامات اقتباس، فتم فصل الحقول داخله إلى أعمدة."},
         })
     decimal_comma = delim == ";"
+    if delim == "," and delimiter is None and not unwrapped:
+        verdict, count = _decimal_comma_column(rows)
+        if verdict in ("decimal", "thousands"):
+            rows = [[",".join(c.strip() for c in r)] if len(r) == 2 else r for r in rows]
+        if verdict == "thousands":
+            warnings.append({"code": "thousands_comma_column", "message": {
+                "en": f"The commas in {count} row(s) were read as thousands separators (for example 1,200 = 1200), because the "
+                      "file has one column of numbers and every comma is followed by three digits. If they are decimal commas "
+                      "(1,200 = 1.2), write the numbers with a decimal point.",
+                "ar": f"قُرئت الفاصلة في {count} صف على أنها فاصل آلاف (مثلًا 1,200 = 1200)، لأن الملف عمود واحد من الأرقام وبعد كل "
+                      "فاصلة ثلاثة أرقام. إذا كانت فاصلة عشرية (1,200 = 1.2) فاكتب الأرقام بنقطة عشرية."}})
+        elif verdict == "decimal":
+            decimal_comma = True
+            warnings.append({"code": "decimal_comma_column", "message": {
+                "en": f"The commas in {count} row(s) were read as decimal separators (for example 9,96 = 9.96), because the "
+                      "file has one column of numbers. If the comma separates two columns, give each column a name in the "
+                      "header row or use semicolons between columns.",
+                "ar": f"قُرئت الفاصلة في {count} صف على أنها فاصلة عشرية (مثلًا 9,96 = 9.96)، لأن الملف عمود واحد من الأرقام. "
+                      "إذا كانت الفاصلة تفصل بين عمودين فاكتب اسمًا لكل عمود في صف العناوين أو استخدم الفاصلة المنقوطة بين الأعمدة."}})
+        elif verdict == "ambiguous":
+            warnings.append({"code": "ambiguous_decimal_comma", "message": {
+                "en": f"Every row has exactly one comma ({count} rows). If these are decimal numbers such as 9,96, the file "
+                      "was read as two columns of whole numbers and the results will be wrong: write the numbers with a "
+                      "decimal point, put them in quotes, or add a header row with one column name.",
+                "ar": f"في كل صف فاصلة واحدة فقط ({count} صف). إذا كانت هذه أرقامًا عشرية مثل 9,96 فقد قُرئ الملف كعمودين من "
+                      "الأعداد الصحيحة وستكون النتائج خاطئة: اكتب الأرقام بنقطة عشرية، أو ضعها بين علامتي اقتباس، أو أضف صف عناوين باسم عمود واحد."}})
     return _finalise(rows, "tsv" if delim == "\t" else "csv", delimiter=delim, encoding=encoding,
                      has_header=has_header, decimal_comma=decimal_comma, hint_words=hint_words, warnings=warnings)
 

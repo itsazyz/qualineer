@@ -6,7 +6,7 @@ import math
 from collections import defaultdict
 
 from . import figures as F
-from .base import Field, L, Result, ToolSpec, ValidationFailed, err, fail, fmt, join_names, opt
+from .base import Field, L, Result, ToolSpec, ValidationFailed, err, fail, fmt, join_names, num, opt
 
 
 # --------------------------------------------------------------------------- FMEA
@@ -310,7 +310,7 @@ def run_fta(rows, params, ctx) -> Result:
     ranked = sorted(fv.items(), key=lambda kv: -kv[1])[:8]
     res.chart("importance", L("Basic event importance", "أهمية الأحداث الأساسية"), lambda lang: F.figure(
         [F.bar([k for k, _ in ranked], [v for _, v in ranked], "FV", F.ACCENT)], F.layout(None, F.tr(lang, "Fussell-Vesely importance", "أهمية فوسيل-فيسلي"), height=300, legend=False)))
-    res.insight("critical" if p_top > 1e-3 else "info", f"Top event probability: {p_top:.3g}.", f"احتمال حدث القمة: {p_top:.3g}.", key="top")
+    res.insight("critical" if p_top > 1e-3 else "info", f"Top event probability: {num(p_top, 3)}.", f"احتمال حدث القمة: {num(p_top, 3)}.", key="top")
     if singles:
         res.insight("critical", f"Single-point failures (one event alone causes the top event): {', '.join(r['cut_set'] for r in singles[:5])}. Add redundancy or barriers.",
                     f"نقاط فشل منفردة (حدث واحد يسبب حدث القمة وحده): {'، '.join(r['cut_set'] for r in singles[:5])}. أضف تكرارًا أو حواجز.", key="spof")
@@ -379,8 +379,8 @@ def run_eta(rows, params, ctx) -> Result:
                         F.layout(None, F.tr(lang, "Frequency per year (log)", "التكرار سنويًا (لوغاريتمي)"), height=340, legend=False, y_type="log"))
 
     res.chart("paths", L("Outcome frequencies", "تكرارات النتائج"), build)
-    res.insight("critical", f"Worst case (all barriers fail): {worst['freq']:.3g} per year — about once every {fmt(1 / worst['freq'], 0) if worst['freq'] else '∞'} years.",
-                f"أسوأ حالة (فشل جميع الحواجز): {worst['freq']:.3g} سنويًا، أي نحو مرة كل {fmt(1 / worst['freq'], 0) if worst['freq'] else '∞'} سنة.", key="worst")
+    res.insight("critical", f"Worst case (all barriers fail): {num(worst['freq'], 3)} per year — about once every {fmt(1 / worst['freq'], 0) if worst['freq'] else '∞'} years.",
+                f"أسوأ حالة (فشل جميع الحواجز): {num(worst['freq'], 3)} سنويًا، أي نحو مرة كل {fmt(1 / worst['freq'], 0) if worst['freq'] else '∞'} سنة.", key="worst")
     weakest = min(barriers, key=lambda b: b["success_probability"])
     res.insight("warning", f"Weakest barrier: {weakest['barrier']} (success {weakest['success_probability'] * 100:.1f}%). Improving it reduces every downstream failure path.",
                 f"أضعف حاجز: {weakest['barrier']} (نسبة النجاح {weakest['success_probability'] * 100:.1f}%). تحسينه يقلل جميع مسارات الفشل التالية.", key="weakest")

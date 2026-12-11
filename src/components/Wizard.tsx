@@ -249,7 +249,7 @@ function WizardInner() {
 
   async function onIntakeFile(file: File | undefined) {
     if (!file) return;
-    if (file.size > 5 * 1024 * 1024) {
+    if (file.size > 3 * 1024 * 1024) {
       setError(t.errors.tooLarge);
       return;
     }

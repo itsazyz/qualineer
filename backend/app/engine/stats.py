@@ -10,7 +10,7 @@ import numpy as np
 from scipy import stats as st
 
 from . import figures as F
-from .base import Field, L, Result, ToolSpec, ValidationFailed, err, fail, fmt, opt, pct
+from .base import Field, L, Result, ToolSpec, ValidationFailed, err, fail, flag_outliers, fmt, num, opt, pct, pval, r6
 from .spc import D2, VALUE
 
 GROUP = Field("group", L("Group", "المجموعة"), "string", required=False,
@@ -71,6 +71,7 @@ def run_histogram(rows, params, ctx) -> Result:
     _require_variation(x, VALUE.label)
     res = Result()
     d = _describe(res, x)
+    flag_outliers(res, rows, "value", VALUE.label)
     skew, kurt = float(st.skew(x, bias=False)) if len(x) > 2 else 0.0, float(st.kurtosis(x, bias=False)) if len(x) > 3 else 0.0
     res.metric("skewness", L("Skewness", "الالتواء"), skew, digits=3)
     res.metric("kurtosis", L("Excess kurtosis", "التفرطح الزائد"), kurt, digits=3)
@@ -81,7 +82,7 @@ def run_histogram(rows, params, ctx) -> Result:
     counts, edges, centers = _hist_bars(x, params.get("bins"))
     res.table("bins", L("Frequency table", "جدول التكرار"), [
         ("from", L("From", "من")), ("to", L("To", "إلى")), ("count", L("Count", "العدد")), ("pct", L("Share %", "النسبة %")),
-    ], [{"from": round(float(edges[i]), 6), "to": round(float(edges[i + 1]), 6), "count": int(c), "pct": round(c / len(x) * 100, 2)} for i, c in enumerate(counts)])
+    ], [{"from": r6(float(edges[i])), "to": r6(float(edges[i + 1])), "count": int(c), "pct": round(c / len(x) * 100, 2)} for i, c in enumerate(counts)])
 
     def build(lang):
         gx, gy = _normal_curve(x, edges, d["mean"], d["std"])
@@ -101,10 +102,10 @@ def run_histogram(rows, params, ctx) -> Result:
                     f"التوزيع ملتوٍ بوضوح نحو {'اليمين (الذيل الموجب)' if skew > 0 else 'اليسار (الذيل السالب)'} (الالتواء {skew:.2f}).", key="skew")
     if p is not None:
         if p < 0.05:
-            res.insight("warning", f"The data does not look normal (p = {p:.3f}). Check for mixed streams, outliers or a naturally skewed process.",
-                        f"لا تبدو البيانات طبيعية التوزيع (p = {p:.3f}). تحقّق من خلط المصادر أو القيم الشاذة أو طبيعة العملية الملتوية.", key="normality")
+            res.insight("warning", f"The data does not look normal (p {pval(p)}). Check for mixed streams, outliers or a naturally skewed process.",
+                        f"لا تبدو البيانات طبيعية التوزيع (p {pval(p)}). تحقّق من خلط المصادر أو القيم الشاذة أو طبيعة العملية الملتوية.", key="normality")
         else:
-            res.insight("positive", f"No evidence against normality (p = {p:.3f}).", f"لا يوجد دليل على عدم طبيعية التوزيع (p = {p:.3f}).", key="normality")
+            res.insight("positive", f"No evidence against normality (p {pval(p)}).", f"لا يوجد دليل على عدم طبيعية التوزيع (p {pval(p)}).", key="normality")
     if lsl is not None or usl is not None:
         out = int(np.sum(x < lsl)) if lsl is not None else 0
         out += int(np.sum(x > usl)) if usl is not None else 0
@@ -161,6 +162,7 @@ def run_capability(rows, params, ctx) -> Result:
 
     observed = (int(np.sum(x < lsl)) if lsl is not None else 0) + (int(np.sum(x > usl)) if usl is not None else 0)
     res = Result()
+    flag_outliers(res, rows, "value", VALUE.label)
     res.metric("n", L("Values", "عدد القيم"), len(x))
     res.metric("mean", L("Mean", "المتوسط"), mean, digits=4)
     res.metric("sigma_within", L("Sigma (within)", "سيجما (داخلية)"), s_within, digits=4)
@@ -207,8 +209,11 @@ def run_capability(rows, params, ctx) -> Result:
     verdict = ("positive", "capable (Cpk ≥ 1.33)", "قادرة (Cpk ≥ 1.33)") if cpk >= 1.33 else \
         ("warning", "marginal (1.00 ≤ Cpk < 1.33)", "حدّية (1.00 ≤ Cpk < 1.33)") if cpk >= 1.0 else \
         ("critical", "not capable (Cpk < 1.00)", "غير قادرة (Cpk < 1.00)")
-    res.insight(verdict[0], f"The process is {verdict[1]}: Cpk = {cpk:.2f}, about {fmt(ppm(s_within), 0)} PPM expected out of spec.",
-                f"العملية {verdict[2]}: Cpk = {cpk:.2f}، أي نحو {fmt(ppm(s_within), 0)} جزء في المليون متوقع خارج المواصفة.", key="verdict")
+    ppm_w = ppm(s_within)
+    ppm_en = "fewer than 1 PPM" if ppm_w < 1 else f"about {num(ppm_w, 3)} PPM"
+    ppm_ar = "أقل من جزء واحد في المليون" if ppm_w < 1 else f"نحو {num(ppm_w, 3)} جزء في المليون"
+    res.insight(verdict[0], f"The process is {verdict[1]}: Cpk = {cpk:.2f}, {ppm_en} expected out of spec.",
+                f"العملية {verdict[2]}: Cpk = {cpk:.2f}، أي {ppm_ar} متوقع خارج المواصفة.", key="verdict")
     if cp is not None and cp - cpk > 0.25:
         res.insight("warning", f"Cp ({cp:.2f}) is well above Cpk ({cpk:.2f}): the process is off-centre. Re-centring alone would improve capability.",
                     f"قيمة Cp ({cp:.2f}) أعلى بوضوح من Cpk ({cpk:.2f})؛ العملية غير متمركزة، وإعادة التمركز وحدها تحسّن القدرة.", key="centering")
@@ -217,8 +222,8 @@ def run_capability(rows, params, ctx) -> Result:
                     "التباين الكلي أكبر بكثير من التباين الداخلي؛ العملية تنجرف بين المجموعات. تحقّق من الاستقرار بمخطط تحكم.", key="drift")
     p = _normality(x)
     if p is not None and p < 0.05:
-        res.insight("warning", f"Data is not normal (p = {p:.3f}); normal-based PPM estimates may be misleading.",
-                    f"البيانات غير طبيعية التوزيع (p = {p:.3f})؛ قد تكون تقديرات الأجزاء في المليون المعتمدة على التوزيع الطبيعي مضللة.", key="normality")
+        res.insight("warning", f"Data is not normal (p {pval(p)}); normal-based PPM estimates may be misleading.",
+                    f"البيانات غير طبيعية التوزيع (p {pval(p)})؛ قد تكون تقديرات الأجزاء في المليون المعتمدة على التوزيع الطبيعي مضللة.", key="normality")
     if len(x) < 30:
         res.insight("info", "Fewer than 30 values: capability indices have wide uncertainty.", "أقل من 30 قيمة: مؤشرات القدرة ذات عدم يقين كبير.", key="few")
     return res
@@ -278,8 +283,8 @@ def run_scatter(rows, params, ctx) -> Result:
     direction = ("positive", "طردية") if pr.statistic > 0 else ("negative", "عكسية")
     sig = pr.pvalue < 0.05
     res.insight("critical" if sig and abs(pr.statistic) >= 0.6 else "info",
-                f"{s_en.capitalize()} {direction[0]} relationship (r = {pr.statistic:.2f}, p = {pr.pvalue:.3g}){'' if sig else ' — not statistically significant'}.",
-                f"علاقة {direction[1]} {s_ar} (r = {pr.statistic:.2f}، p = {pr.pvalue:.3g}){'' if sig else ' — غير دالة إحصائيًا'}.", key="relationship")
+                f"{s_en.capitalize()} {direction[0]} relationship (r = {pr.statistic:.2f}, p {pval(pr.pvalue)}){'' if sig else ' — not statistically significant'}.",
+                f"علاقة {direction[1]} {s_ar} (r = {pr.statistic:.2f}، p {pval(pr.pvalue)}){'' if sig else ' — غير دالة إحصائيًا'}.", key="relationship")
     if abs(sr.statistic) - abs(pr.statistic) > 0.15:
         res.insight("warning", "Rank correlation is clearly stronger than linear correlation: the relationship may be curved or affected by outliers.",
                     "ارتباط الرتب أقوى بوضوح من الارتباط الخطي؛ قد تكون العلاقة منحنية أو متأثرة بقيم شاذة.", key="nonlinear")
@@ -319,8 +324,8 @@ def run_regression(rows, params, ctx) -> Result:
                         "التنبؤ خارج نطاق البيانات (استقراء) وقد لا يكون موثوقًا.", key="extrapolation")
     res.table("fitted", L("Fitted values and residuals", "القيم المطابقة والبواقي"), [
         ("x", L("X", "X")), ("y", L("Y", "Y")), ("fitted", L("Fitted", "المطابقة")), ("residual", L("Residual", "الباقي")),
-    ], [{"x": float(x[i]), "y": float(y[i]), "fitted": round(float(pred[i]), 6), "residual": round(float(resid[i]), 6)} for i in range(n)])
-    eq = f"Y = {lr.intercept:.4g} {'+' if lr.slope >= 0 else '−'} {abs(lr.slope):.4g}·X"
+    ], [{"x": float(x[i]), "y": float(y[i]), "fitted": r6(float(pred[i])), "residual": r6(float(resid[i]))} for i in range(n)])
+    eq = f"Y = {num(lr.intercept)} {'+' if lr.slope >= 0 else '−'} {num(abs(lr.slope))}·X"
 
     def fit(lang):
         gx = np.linspace(x.min(), x.max(), 60)
@@ -340,10 +345,10 @@ def run_regression(rows, params, ctx) -> Result:
     res.chart("residuals", L("Residuals vs fitted", "البواقي مقابل القيم المطابقة"), residuals)
     r2 = lr.rvalue ** 2
     res.insight("critical" if lr.pvalue < 0.05 else "info",
-                f"Model: {eq}. X explains {r2 * 100:.1f}% of the variation in Y (p = {lr.pvalue:.3g}).",
-                f"النموذج: {eq}. يفسّر X نسبة {r2 * 100:.1f}% من التباين في Y (p = {lr.pvalue:.3g}).", key="model")
-    res.insight("info", f"Each 1-unit increase in X changes Y by {lr.slope:.4g} on average.",
-                f"كل زيادة بوحدة واحدة في X تغيّر Y بمقدار {lr.slope:.4g} في المتوسط.", key="slope")
+                f"Model: {eq}. X explains {r2 * 100:.1f}% of the variation in Y (p {pval(lr.pvalue)}).",
+                f"النموذج: {eq}. يفسّر X نسبة {r2 * 100:.1f}% من التباين في Y (p {pval(lr.pvalue)}).", key="model")
+    res.insight("info", f"Each 1-unit increase in X changes Y by {num(lr.slope)} on average.",
+                f"كل زيادة بوحدة واحدة في X تغيّر Y بمقدار {num(lr.slope)} في المتوسط.", key="slope")
     if n >= 8:
         p_res = _normality(resid)
         if p_res is not None and p_res < 0.05:
@@ -385,7 +390,7 @@ def run_box(rows, params, ctx) -> Result:
         ("group", L("Group", "المجموعة")), ("n", L("n", "العدد")), ("min", L("Min", "الأدنى")), ("q1", L("Q1", "الربيع الأول")),
         ("median", L("Median", "الوسيط")), ("q3", L("Q3", "الربيع الثالث")), ("max", L("Max", "الأعلى")), ("iqr", L("IQR", "المدى الربيعي")),
         ("outliers", L("Outliers", "الشاذة")), ("outlier_values", L("Outlier values", "قيم الشاذة")),
-    ], [{k: (round(v, 6) if isinstance(v, float) else v) for k, v in r.items()} for r in table])
+    ], [{k: (r6(v) if isinstance(v, float) else v) for k, v in r.items()} for r in table])
 
     def build(lang):
         data = [{"type": "box", "y": v.tolist(), "name": name if name != "All" else F.tr(lang, "All", "الكل"), "marker": {"color": F.SERIES[i % len(F.SERIES)]},
@@ -424,6 +429,7 @@ def run_hypothesis(rows, params, ctx) -> Result:
         if len(x) < 3:
             fail("too_few_values", "At least 3 values are needed.", "يلزم 3 قيم على الأقل.")
         _require_variation(x, VALUE.label)
+        flag_outliers(res, rows, "value", VALUE.label)
         t = st.ttest_1samp(x, mu, alternative=alternative)
         ci = t.confidence_interval(1 - alpha)
         d = (x.mean() - mu) / x.std(ddof=1)
@@ -439,8 +445,8 @@ def run_hypothesis(rows, params, ctx) -> Result:
         res.metric("effect_size", L("Effect size (Cohen's d)", "حجم الأثر (كوهين d)"), float(d), digits=3)
         rej = t.pvalue < alpha
         res.insight("critical" if rej else "positive",
-                    f"{'Reject' if rej else 'Do not reject'} H₀ at α = {alpha:g}: the mean ({x.mean():.4g}) {'differs' if rej else 'is not shown to differ'} from {mu:g} (p = {t.pvalue:.3g}).",
-                    f"{'نرفض' if rej else 'لا نرفض'} فرضية العدم عند α = {alpha:g}: المتوسط ({x.mean():.4g}) {'يختلف' if rej else 'لم يثبت اختلافه'} عن {mu:g} (p = {t.pvalue:.3g}).", key="decision")
+                    f"{'Reject' if rej else 'Do not reject'} H₀ at α = {alpha:g}: the mean ({num(x.mean())}) {'differs' if rej else 'is not shown to differ'} from {mu:g} (p {pval(t.pvalue)}).",
+                    f"{'نرفض' if rej else 'لا نرفض'} فرضية العدم عند α = {alpha:g}: المتوسط ({num(x.mean())}) {'يختلف' if rej else 'لم يثبت اختلافه'} عن {mu:g} (p {pval(t.pvalue)}).", key="decision")
         groups_for_plot = OrderedDict([("All", x)])
     else:
         if len(groups) != 2:
@@ -469,8 +475,8 @@ def run_hypothesis(rows, params, ctx) -> Result:
         res.metric("mann_whitney_p", L("Mann-Whitney p-value (non-parametric check)", "القيمة الاحتمالية لمان-ويتني (تحقق لا معلمي)"), float(mw.pvalue), digits=4)
         rej = t.pvalue < alpha
         res.insight("critical" if rej else "positive",
-                    f"{'Reject' if rej else 'Do not reject'} H₀ at α = {alpha:g}: {na} and {nb} {'differ' if rej else 'are not shown to differ'} (difference {a.mean() - b.mean():.4g}, p = {t.pvalue:.3g}).",
-                    f"{'نرفض' if rej else 'لا نرفض'} فرضية العدم عند α = {alpha:g}: {na} و{nb} {'مختلفتان' if rej else 'لم يثبت اختلافهما'} (الفرق {a.mean() - b.mean():.4g}، p = {t.pvalue:.3g}).", key="decision")
+                    f"{'Reject' if rej else 'Do not reject'} H₀ at α = {alpha:g}: {na} and {nb} {'differ' if rej else 'are not shown to differ'} (difference {num(a.mean() - b.mean())}, p {pval(t.pvalue)}).",
+                    f"{'نرفض' if rej else 'لا نرفض'} فرضية العدم عند α = {alpha:g}: {na} و{nb} {'مختلفتان' if rej else 'لم يثبت اختلافهما'} (الفرق {num(a.mean() - b.mean())}، p {pval(t.pvalue)}).", key="decision")
         if (mw.pvalue < alpha) != rej:
             res.insight("warning", "The non-parametric test disagrees with the t-test — check normality and outliers.",
                         "الاختبار اللامعلمي لا يتفق مع اختبار t؛ تحقّق من الطبيعية والقيم الشاذة.", key="disagree")
@@ -480,7 +486,7 @@ def run_hypothesis(rows, params, ctx) -> Result:
                     "الفرق دال إحصائيًا لكن الأثر صغير؛ قيّم أهميته العملية.", key="small_effect")
     res.table("groups", L("Group statistics", "إحصاءات المجموعات"), [
         ("group", L("Group", "المجموعة")), ("n", L("n", "العدد")), ("mean", L("Mean", "المتوسط")), ("std", L("Std. dev.", "الانحراف المعياري")),
-    ], [{"group": k, "n": len(v), "mean": round(float(v.mean()), 6), "std": round(float(v.std(ddof=1)), 6) if len(v) > 1 else None} for k, v in groups_for_plot.items()])
+    ], [{"group": k, "n": len(v), "mean": r6(float(v.mean())), "std": r6(float(v.std(ddof=1))) if len(v) > 1 else None} for k, v in groups_for_plot.items()])
 
     def build(lang):
         data = [{"type": "box", "y": v.tolist(), "name": k, "marker": {"color": F.SERIES[i % 8]}, "boxpoints": "all", "jitter": 0.3}
@@ -523,12 +529,12 @@ def run_anova(rows, params, ctx) -> Result:
     res.table("anova", L("ANOVA table", "جدول تحليل التباين"), [
         ("source", L("Source", "المصدر")), ("ss", L("SS", "مجموع المربعات")), ("df", L("df", "درجات الحرية")), ("ms", L("MS", "متوسط المربعات")),
         ("f", L("F", "F")), ("p", L("p", "p")),
-    ], [{"source": L("Between groups", "بين المجموعات"), "ss": round(ssb, 6), "df": dfb, "ms": round(ssb / dfb, 6), "f": round(float(f.statistic), 4), "p": round(float(f.pvalue), 6)},
-        {"source": L("Within groups", "داخل المجموعات"), "ss": round(ssw, 6), "df": dfw, "ms": round(ssw / dfw, 6), "f": None, "p": None},
-        {"source": L("Total", "الإجمالي"), "ss": round(ssb + ssw, 6), "df": N - 1, "ms": None, "f": None, "p": None}])
+    ], [{"source": L("Between groups", "بين المجموعات"), "ss": r6(ssb), "df": dfb, "ms": r6(ssb / dfb), "f": round(float(f.statistic), 4), "p": r6(float(f.pvalue))},
+        {"source": L("Within groups", "داخل المجموعات"), "ss": r6(ssw), "df": dfw, "ms": r6(ssw / dfw), "f": None, "p": None},
+        {"source": L("Total", "الإجمالي"), "ss": r6(ssb + ssw), "df": N - 1, "ms": None, "f": None, "p": None}])
     res.table("groups", L("Group means", "متوسطات المجموعات"), [
         ("group", L("Group", "المجموعة")), ("n", L("n", "العدد")), ("mean", L("Mean", "المتوسط")), ("std", L("Std. dev.", "الانحراف المعياري")),
-    ], [{"group": g, "n": len(v), "mean": round(float(v.mean()), 6), "std": round(float(v.std(ddof=1)), 6)} for g, v in groups.items()])
+    ], [{"group": g, "n": len(v), "mean": r6(float(v.mean())), "std": r6(float(v.std(ddof=1)))} for g, v in groups.items()])
     sig_pairs = []
     if hasattr(st, "tukey_hsd") and f.pvalue < alpha:
         tk = st.tukey_hsd(*groups.values())
@@ -536,7 +542,7 @@ def run_anova(rows, params, ctx) -> Result:
         pairs = []
         for i, j in itertools.combinations(range(k), 2):
             p = float(tk.pvalue[i, j])
-            pairs.append({"pair": f"{names[i]} − {names[j]}", "diff": round(float(groups[names[i]].mean() - groups[names[j]].mean()), 6), "p": round(p, 6),
+            pairs.append({"pair": f"{names[i]} − {names[j]}", "diff": r6(float(groups[names[i]].mean() - groups[names[j]].mean())), "p": r6(p),
                           "significant": L("Yes", "نعم") if p < alpha else L("No", "لا")})
             if p < alpha:
                 sig_pairs.append(f"{names[i]} / {names[j]}")
@@ -553,8 +559,8 @@ def run_anova(rows, params, ctx) -> Result:
     res.chart("groups", L("Values by group", "القيم حسب المجموعة"), build)
     rej = f.pvalue < alpha
     res.insight("critical" if rej else "positive",
-                f"{'At least one group mean differs' if rej else 'No significant difference between group means'} (F = {f.statistic:.2f}, p = {f.pvalue:.3g}, α = {alpha:g}).",
-                f"{'يختلف متوسط مجموعة واحدة على الأقل' if rej else 'لا يوجد فرق دال بين متوسطات المجموعات'} (F = {f.statistic:.2f}، p = {f.pvalue:.3g}، α = {alpha:g}).", key="decision")
+                f"{'At least one group mean differs' if rej else 'No significant difference between group means'} (F = {f.statistic:.2f}, p {pval(f.pvalue)}, α = {alpha:g}).",
+                f"{'يختلف متوسط مجموعة واحدة على الأقل' if rej else 'لا يوجد فرق دال بين متوسطات المجموعات'} (F = {f.statistic:.2f}، p {pval(f.pvalue)}، α = {alpha:g}).", key="decision")
     if sig_pairs:
         res.insight("info", f"Pairs that differ (Tukey): {', '.join(sig_pairs)}.", f"الأزواج المختلفة (توكي): {'، '.join(sig_pairs)}.", key="pairs")
     if lev.pvalue < 0.05:
@@ -586,8 +592,24 @@ def run_acceptance(rows, params, ctx) -> Result:
     top = max(10.0, (ltpd or 0) * 1.6, (aql or 0) * 4)
     grid = np.round(np.linspace(0, top, 81), 4)
     curve = [pa(p) for p in grid]
-    aoq = [curve[i] * grid[i] * ((N - n) / N if N else 1) for i in range(len(grid))]
+    factor = (N - n) / N if N else 1
+    aoq = [curve[i] * grid[i] * factor for i in range(len(grid))]
     aoql_i = int(np.argmax(aoq))
+    # The grid only brackets the maximum; refine it so the AOQL is exact, not the best of 81 grid points.
+    lo_p, hi_p = float(grid[max(aoql_i - 1, 0)]), float(grid[min(aoql_i + 1, len(grid) - 1)])
+    aoql_value, aoql_at = float(aoq[aoql_i]), float(grid[aoql_i])
+    if use_hyper:
+        for D in range(int(np.floor(lo_p / 100 * N)), int(np.ceil(hi_p / 100 * N)) + 1):
+            p_pct = D / N * 100
+            v = pa(p_pct) * p_pct * factor
+            if v > aoql_value:
+                aoql_value, aoql_at = v, p_pct
+    else:
+        from scipy.optimize import minimize_scalar
+        opt_r = minimize_scalar(lambda p_pct: -pa(p_pct) * p_pct * factor, bounds=(lo_p, hi_p), method="bounded",
+                                options={"xatol": 1e-9})
+        if opt_r.success and -opt_r.fun > aoql_value:
+            aoql_value, aoql_at = float(-opt_r.fun), float(opt_r.x)
     res = Result()
     res.metric("sample_size", L("Sample size (n)", "حجم العينة (n)"), n)
     res.metric("acceptance_number", L("Acceptance number (c)", "رقم القبول (c)"), c)
@@ -597,7 +619,8 @@ def run_acceptance(rows, params, ctx) -> Result:
     if ltpd is not None:
         res.metric("pa_ltpd", L(f"Probability of accepting at LTPD {fmt(ltpd)}%", f"احتمال القبول عند LTPD {fmt(ltpd)}%"), pa(ltpd) * 100, "%", 1, display=pct(pa(ltpd) * 100))
         res.metric("consumer_risk", L("Consumer's risk (β)", "مخاطرة المستهلك (β)"), pa(ltpd) * 100, "%", 1, display=pct(pa(ltpd) * 100))
-    res.metric("aoql", L("AOQL (worst average outgoing quality)", "أسوأ متوسط لجودة المخرجات (AOQL)"), aoq[aoql_i], "%", 2, display=pct(aoq[aoql_i], 2))
+    res.metric("aoql", L("AOQL (worst average outgoing quality)", "أسوأ متوسط لجودة المخرجات (AOQL)"), aoql_value, "%", 2, display=pct(aoql_value, 2))
+    res.metric("aoql_at", L("Incoming % defective at the AOQL", "نسبة المعيب الواردة عند AOQL"), aoql_at, "%", 3, display=pct(aoql_at, 3))
     res.metric("model", L("Probability model", "النموذج الاحتمالي"), "hypergeometric" if use_hyper else "binomial",
                display=L("Hypergeometric (finite lot)", "فوق هندسي (دفعة محدودة)") if use_hyper else L("Binomial", "ثنائي الحدين"))
     res.table("oc", L("Operating characteristic", "منحنى خصائص التشغيل"), [
@@ -677,10 +700,10 @@ def run_doe(rows, params, ctx) -> Result:
     res.metric("largest_effect", L("Largest effect", "أكبر أثر"), terms[0]["term"], display=terms[0]["term"])
     res.table("effects", L("Effects", "الآثار"), [
         ("term", L("Term", "الحد")), ("effect", L("Effect", "الأثر")), ("coef", L("Coefficient", "المعامل")), ("p", L("p-value", "القيمة الاحتمالية")),
-    ], [{"term": t["term"], "effect": round(t["effect"], 6), "coef": round(t["coef"], 6), "p": round(t["p"], 6) if "p" in t else None} for t in terms])
+    ], [{"term": t["term"], "effect": r6(t["effect"]), "coef": r6(t["coef"]), "p": r6(t["p"]) if "p" in t else None} for t in terms])
     means = []
     for i, f in enumerate(factors):
-        means.append({"factor": names[f], "low": round(float(y[X[:, i] < 0].mean()), 6), "high": round(float(y[X[:, i] > 0].mean()), 6)})
+        means.append({"factor": names[f], "low": r6(float(y[X[:, i] < 0].mean())), "high": r6(float(y[X[:, i] > 0].mean()))})
     res.table("main_effects", L("Main-effect means", "متوسطات الآثار الرئيسية"), [
         ("factor", L("Factor", "العامل")), ("low", L("Mean at low", "المتوسط عند المنخفض")), ("high", L("Mean at high", "المتوسط عند المرتفع")),
     ], means)
@@ -698,8 +721,8 @@ def run_doe(rows, params, ctx) -> Result:
     res.chart("pareto_effects", L("Pareto of effects", "مخطط باريتو للآثار"), pareto_fx)
     res.chart("main_effects", L("Main-effects plot", "مخطط الآثار الرئيسية"), main_fx)
     top = terms[0]
-    res.insight("critical", f"\"{top['term']}\" has the largest effect: moving it from low to high changes the response by {top['effect']:.4g}.",
-                f"للحد \"{top['term']}\" أكبر أثر: نقله من المستوى المنخفض إلى المرتفع يغيّر الاستجابة بمقدار {top['effect']:.4g}.", key="top")
+    res.insight("critical", f"\"{top['term']}\" has the largest effect: moving it from low to high changes the response by {num(top['effect'])}.",
+                f"للحد \"{top['term']}\" أكبر أثر: نقله من المستوى المنخفض إلى المرتفع يغيّر الاستجابة بمقدار {num(top['effect'])}.", key="top")
     inter = [t for t in terms if t["order"] > 1 and abs(t["effect"]) >= 0.5 * abs(top["effect"])]
     if inter:
         res.insight("warning", f"Strong interaction: {inter[0]['term']} — set these factors together, not one at a time.",

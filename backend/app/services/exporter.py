@@ -17,7 +17,18 @@ from datetime import datetime, timezone
 from typing import Any
 
 from ..config import FONTS_DIR, settings
-from .charts_static import render_charts, visual_rtl
+
+
+def render_charts(*args, **kwargs):
+    # matplotlib is imported only when a chart is exported, not on every cold start of the API
+    from .charts_static import render_charts as _render
+    return _render(*args, **kwargs)
+
+
+def visual_rtl(text):
+    from .charts_static import visual_rtl as _visual_rtl
+    return _visual_rtl(text)
+
 
 FORMATS: dict[str, tuple[str, str]] = {
     "chart_png": ("png", "image/png"),

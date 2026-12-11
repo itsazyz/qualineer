@@ -8,7 +8,7 @@ import re
 from collections import OrderedDict, defaultdict
 
 from . import figures as F
-from .base import Field, L, Result, ToolSpec, ValidationFailed, err, fail, fmt, join_names, opt, pct
+from .base import Field, L, Result, ToolSpec, ValidationFailed, err, fail, fmt, join_names, opt, pct, r6
 
 
 # --------------------------------------------------------------------------- check sheet
@@ -203,7 +203,7 @@ def run_cpm(rows, params, ctx) -> Result:
         ("es", L("Earliest start", "أبكر بدء")), ("ef", L("Earliest finish", "أبكر انتهاء")), ("ls", L("Latest start", "أخر بدء")), ("lf", L("Latest finish", "أخر انتهاء")),
         ("slack", L("Float", "الفائض")), ("critical", L("Critical", "حرج")),
     ], [{"id": a, "name": acts[a].get("name") or "", "duration": acts[a]["duration"], "predecessors": ", ".join(acts[a]["preds"]), "es": es[a], "ef": ef[a],
-         "ls": ls[a], "lf": lf[a], "slack": round(slack[a], 6), "critical": L("Yes", "نعم") if a in critical else ""} for a in topo])
+         "ls": ls[a], "lf": lf[a], "slack": r6(slack[a]), "critical": L("Yes", "نعم") if a in critical else ""} for a in topo])
 
     def gantt(lang):
         ids = list(reversed(topo))

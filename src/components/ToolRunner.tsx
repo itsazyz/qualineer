@@ -46,7 +46,7 @@ export const emptyData = (tool?: ToolRecord | null): DataState => ({
   aiNote: "",
 });
 
-const MAX_UPLOAD_MB = 5;
+const MAX_UPLOAD_MB = 3; // base64 inside JSON must stay under the 4.5 MB request limit
 
 function toStr(v: unknown): string {
   if (v == null) return "";

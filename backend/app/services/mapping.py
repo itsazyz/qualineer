@@ -18,7 +18,11 @@ def suggest_mapping(spec: ToolSpec, table: ParsedTable) -> dict[str, int | None]
     headers = [normalise_label(h) for h in table.headers] if table.has_header else [""] * len(table.headers)
     used: set[int] = set()
     mapping: dict[str, int | None] = {}
-    numeric = {i: _numeric_share(table, i) >= 0.8 for i in range(len(table.headers))}
+    shares = {i: _numeric_share(table, i) for i in range(len(table.headers))}
+    numeric = {i: s >= 0.8 for i, s in shares.items()}
+    # a column matched BY NAME may hold a few bad cells ("unknown" among counts): accept it when most cells are
+    # numbers, so that validation names the bad cells instead of reporting that the file has no numbers at all
+    mostly_numeric = {i: s >= 0.5 for i, s in shares.items()}
     # 1) exact name/alias match, 2) partial match — a number column is never matched to a text column, and a text
     # field takes a column of numbers only by exact name ("عدد العيوب" must not become the defect *type*)
     for strict in (True, False):
@@ -28,7 +32,7 @@ def suggest_mapping(spec: ToolSpec, table: ParsedTable) -> dict[str, int | None]
             words = col.match_words()
             want_numeric = col.type in ("number", "integer")
             for i, h in enumerate(headers):
-                if i in used or not h or (want_numeric and not numeric[i]):
+                if i in used or not h or (want_numeric and not mostly_numeric[i]):
                     continue
                 if not strict and col.type in ("string", "text") and numeric[i]:
                     continue
@@ -36,15 +40,17 @@ def suggest_mapping(spec: ToolSpec, table: ParsedTable) -> dict[str, int | None]
                     mapping[col.key] = i
                     used.add(i)
                     break
-    # 3) fill required columns by data type, left to right
+    # 3) fill required columns by data type, left to right (clearly numeric columns first, then mostly numeric ones)
     for col in spec.columns:
         if col.key in mapping or not col.required:
             continue
         want_numeric = col.type in ("number", "integer")
-        for i in range(len(table.headers)):
-            if i not in used and numeric[i] == want_numeric:
-                mapping[col.key] = i
-                used.add(i)
+        kinds = (numeric, mostly_numeric) if want_numeric else (numeric,)
+        for kind in kinds:
+            pick = next((i for i in range(len(table.headers)) if i not in used and kind[i] == want_numeric), None)
+            if pick is not None:
+                mapping[col.key] = pick
+                used.add(pick)
                 break
     for col in spec.columns:
         mapping.setdefault(col.key, None)
@@ -109,7 +115,8 @@ def check_mapping(spec: ToolSpec, table: ParsedTable, mapping: dict[str, Any]) -
     hint_ar = f' الأوراق التي تحتوي على أرقام: {"، ".join(other)}.' if other else ""
     numeric_flags = numeric_columns(table)
     needs = [c for c in spec.columns if c.required and c.type in ("number", "integer")]
-    if needs and not any(numeric_flags):
+    # "text only" is said only when no column is even mostly numbers; one bad cell is reported per cell instead
+    if needs and not any(_numeric_share(table, i) >= 0.5 for i in range(len(table.headers))):
         names_en = ", ".join(_labels(c, "en") for c in needs)
         names_ar = "، ".join(_labels(c, "ar") for c in needs)
         return [{"code": "no_numeric_data",

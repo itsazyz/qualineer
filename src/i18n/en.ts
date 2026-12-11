@@ -114,7 +114,7 @@ const en = {
   },
   formats: {
     title: "Files Qualineer can read",
-    types: "CSV (comma, semicolon or tab separated), TSV, TXT, Excel .xlsx (first sheet with data) and JSON — up to 5 MB.",
+    types: "CSV (comma, semicolon or tab separated), TSV, TXT, Excel .xlsx (first sheet with data) and JSON — up to 3 MB.",
     rules: [
       "One row per record; the first row holds the column names (Qualineer also detects files without them).",
       "Numbers may use thousands separators, a decimal comma or Arabic digits (1,330 · 1.330,5 · ١٣٣٠).",
@@ -320,7 +320,7 @@ const en = {
     network: "Qualineer's service could not be reached. Check your connection and try again.",
     notFound: "This item does not exist or belongs to another browser.",
     rateLimited: "Too many requests in a short time. Wait a minute and try again.",
-    tooLarge: "The file is too large.",
+    tooLarge: "The file is larger than 3 MB, the upload limit. Keep only the sheet or columns you need, or save the data as CSV, which is usually much smaller.",
     deviceMissing: "This browser could not be identified. Allow site storage and reload.",
   },
   notFound: {
@@ -390,7 +390,7 @@ const en = {
       lead: "Quick answers to common questions.",
       faq: [
         { q: "Which tool should I use?", a: "Choose “Describe my problem” on the home page. Write the problem in your own words and Qualineer recommends a tool with the reasons. You can always pick another." },
-        { q: "What file formats can I upload?", a: "CSV, TSV, TXT, Excel (.xlsx) and JSON, up to 5 MB. Comma, semicolon and tab separators are detected automatically. You can also paste cells from a spreadsheet or type the data in." },
+        { q: "What file formats can I upload?", a: "CSV, TSV, TXT, Excel (.xlsx) and JSON, up to 3 MB (about 15,000 rows of typical data). Comma, semicolon and tab separators are detected automatically. You can also paste cells from a spreadsheet or type the data in." },
         { q: "My numbers use commas or Arabic digits. Is that a problem?", a: "No. “1,330”, “1.330,5” and “١٣٣٠” are all read correctly. With semicolon-separated files, a comma is treated as the decimal mark." },
         { q: "Why did my analysis fail?", a: "Qualineer refuses to calculate on data that would give a misleading answer — for example empty files, all-zero counts, negative counts or text in a number column. The result page lists each problem with its row so you can fix it." },
         { q: "If I go back a step, do I lose my work?", a: "No. Everything you entered is kept on this device while you move between steps." },

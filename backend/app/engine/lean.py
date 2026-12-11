@@ -308,22 +308,34 @@ def run_tpm(rows, params, ctx) -> Result:
             continue
         Q = r["good_count"] / r["total_count"]
         failures = r.get("failures") or 0
+        run_min = run_s / 60
+        net_min = run_min * min(P, 1.0)  # time the output would take at the ideal rate (performance capped at 100%)
+        repair = (r.get("repair_time_min") or down) if failures else 0.0
         out.append({"machine": r["machine"], "A": A, "P": min(P, 1.0), "Q": Q, "OEE": A * min(P, 1.0) * Q,
-                    "mtbf": run_s / 60 / failures if failures else None, "mttr": (r.get("repair_time_min") or down) / failures if failures else None,
-                    "planned": planned})
+                    "mtbf": run_min / failures if failures else None, "mttr": repair / failures if failures else None,
+                    "planned": planned, "run": run_min, "net": net_min, "valuable": net_min * Q,
+                    "failures": failures, "repair": repair})
     if errors:
         raise ValidationFailed(errors)
+    # Fleet figures are ratios of totals (time-weighted), so that A × P × Q equals the fleet OEE exactly:
+    # A = Σ run / Σ planned, P = Σ net / Σ run, Q = Σ valuable / Σ net, OEE = Σ valuable / Σ planned.
     tot_planned = sum(o["planned"] for o in out)
-    w = lambda key: sum(o[key] * o["planned"] for o in out) / tot_planned
+    tot_run = sum(o["run"] for o in out)
+    tot_net = sum(o["net"] for o in out)
+    tot_valuable = sum(o["valuable"] for o in out)
+    fleet = {"A": tot_run / tot_planned, "P": tot_net / tot_run if tot_run else 0.0,
+             "Q": tot_valuable / tot_net if tot_net else 0.0, "OEE": tot_valuable / tot_planned}
+    w = lambda key: fleet[key]
     res = Result()
-    res.metric("oee_pct", L("OEE (weighted)", "الفعالية الكلية للمعدات (مرجّحة)"), w("OEE") * 100, "%", 1, display=pct(w("OEE") * 100))
+    res.metric("oee_pct", L("OEE (time-weighted)", "الفعالية الكلية للمعدات (مرجّحة بالزمن)"), w("OEE") * 100, "%", 1, display=pct(w("OEE") * 100))
     res.metric("availability_pct", L("Availability", "الإتاحة"), w("A") * 100, "%", 1, display=pct(w("A") * 100))
     res.metric("performance_pct", L("Performance", "الأداء"), w("P") * 100, "%", 1, display=pct(w("P") * 100))
     res.metric("quality_pct", L("Quality", "الجودة"), w("Q") * 100, "%", 1, display=pct(w("Q") * 100))
-    mt = [o for o in out if o["mtbf"] is not None]
-    if mt:
-        res.metric("mtbf_min", L("MTBF (mean time between failures)", "متوسط الزمن بين الأعطال"), sum(o["mtbf"] for o in mt) / len(mt), "min", 0)
-        res.metric("mttr_min", L("MTTR (mean time to repair)", "متوسط زمن الإصلاح"), sum(o["mttr"] for o in mt) / len(mt), "min", 1)
+    tot_failures = sum(o["failures"] for o in out)
+    if tot_failures:
+        # MTBF = total operating time ÷ total failures; MTTR = total repair time ÷ total failures (not averages of machines)
+        res.metric("mtbf_min", L("MTBF (mean time between failures)", "متوسط الزمن بين الأعطال"), tot_run / tot_failures, "min", 0)
+        res.metric("mttr_min", L("MTTR (mean time to repair)", "متوسط زمن الإصلاح"), sum(o["repair"] for o in out) / tot_failures, "min", 1)
     res.table("machines", L("Equipment", "المعدات"), [
         ("machine", L("Equipment", "المعدة")), ("A", L("Availability %", "الإتاحة %")), ("P", L("Performance %", "الأداء %")), ("Q", L("Quality %", "الجودة %")),
         ("OEE", L("OEE %", "الفعالية %")), ("mtbf", L("MTBF (min)", "MTBF (د)")), ("mttr", L("MTTR (min)", "MTTR (د)")),
