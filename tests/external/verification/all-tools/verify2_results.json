@@ -1,0 +1,1218 @@
+[
+ {
+  "tool": "checksheets",
+  "check": "total",
+  "site": 124,
+  "independent": 124,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "checksheets",
+  "check": "categories",
+  "site": 4,
+  "independent": 4,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "checksheets",
+  "check": "periods",
+  "site": 5,
+  "independent": 5,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "checksheets",
+  "check": "top_category",
+  "site": "Scratch",
+  "independent": "Scratch",
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "scatter",
+  "check": "n",
+  "site": 12,
+  "independent": 12,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "scatter",
+  "check": "pearson_r",
+  "site": 0.98022,
+  "independent": 0.98022,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "scatter",
+  "check": "r_squared",
+  "site": 0.960831,
+  "independent": 0.960831,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "scatter",
+  "check": "spearman_rho",
+  "site": 0.979021,
+  "independent": 0.979021,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "scatter",
+  "check": "slope",
+  "site": 0.049091,
+  "independent": 0.049091,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "scatter",
+  "check": "p_value",
+  "site": 0,
+  "independent": 0.0,
+  "match": true,
+  "note": "exact p = 2.31e-08, shown as 0 by 6-dp rounding"
+ },
+ {
+  "tool": "box-plot",
+  "check": "Line 1 q1",
+  "site": 5.1,
+  "independent": 5.1,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "box-plot",
+  "check": "Line 1 median",
+  "site": 5.2,
+  "independent": 5.2,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "box-plot",
+  "check": "Line 1 q3",
+  "site": 5.325,
+  "independent": 5.325,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "box-plot",
+  "check": "Line 1 iqr",
+  "site": 0.225,
+  "independent": 0.225,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "box-plot",
+  "check": "Line 1 min",
+  "site": 5,
+  "independent": 5.0,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "box-plot",
+  "check": "Line 1 max",
+  "site": 6.4,
+  "independent": 6.4,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "box-plot",
+  "check": "Line 1 outliers",
+  "site": 1,
+  "independent": 1,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "box-plot",
+  "check": "Line 2 q1",
+  "site": 5.6,
+  "independent": 5.6,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "box-plot",
+  "check": "Line 2 median",
+  "site": 5.7,
+  "independent": 5.7,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "box-plot",
+  "check": "Line 2 q3",
+  "site": 5.8,
+  "independent": 5.8,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "box-plot",
+  "check": "Line 2 iqr",
+  "site": 0.2,
+  "independent": 0.2,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "box-plot",
+  "check": "Line 2 min",
+  "site": 5.5,
+  "independent": 5.5,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "box-plot",
+  "check": "Line 2 max",
+  "site": 5.9,
+  "independent": 5.9,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "box-plot",
+  "check": "Line 2 outliers",
+  "site": 0,
+  "independent": 0,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "box-plot",
+  "check": "Line 3 q1",
+  "site": 4.975,
+  "independent": 4.975,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "box-plot",
+  "check": "Line 3 median",
+  "site": 5.15,
+  "independent": 5.15,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "box-plot",
+  "check": "Line 3 q3",
+  "site": 5.325,
+  "independent": 5.325,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "box-plot",
+  "check": "Line 3 iqr",
+  "site": 0.35,
+  "independent": 0.35,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "box-plot",
+  "check": "Line 3 min",
+  "site": 4.8,
+  "independent": 4.8,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "box-plot",
+  "check": "Line 3 max",
+  "site": 5.6,
+  "independent": 5.6,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "box-plot",
+  "check": "Line 3 outliers",
+  "site": 0,
+  "independent": 0,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "box-plot",
+  "check": "outliers total",
+  "site": 1,
+  "independent": 1,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "hypothesis-testing",
+  "check": "mean_a",
+  "site": 12.05,
+  "independent": 12.05,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "hypothesis-testing",
+  "check": "mean_b",
+  "site": 12.69,
+  "independent": 12.69,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "hypothesis-testing",
+  "check": "t",
+  "site": -6.813825,
+  "independent": -6.813825,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "hypothesis-testing",
+  "check": "df",
+  "site": 17.910905,
+  "independent": 17.910905,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "hypothesis-testing",
+  "check": "p_value",
+  "site": 2e-06,
+  "independent": 2e-06,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "hypothesis-testing",
+  "check": "ci_low",
+  "site": -0.837403,
+  "independent": -0.837403,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "hypothesis-testing",
+  "check": "ci_high",
+  "site": -0.442597,
+  "independent": -0.442597,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "hypothesis-testing",
+  "check": "effect_size (Cohen d, pooled SD)",
+  "site": -3.047235,
+  "independent": -3.047235,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "hypothesis-testing",
+  "check": "mann_whitney_p",
+  "site": 0.000205,
+  "independent": 0.000205,
+  "match": true,
+  "note": "tie/continuity handling may differ slightly"
+ },
+ {
+  "tool": "run-chart",
+  "check": "median",
+  "site": 36.5,
+  "independent": 36.5,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "run-chart",
+  "check": "runs",
+  "site": 2,
+  "independent": 2,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "run-chart",
+  "check": "expected_runs (1 + n/2)",
+  "site": 11,
+  "independent": 11,
+  "match": true,
+  "note": "Swed-Eisenhart mean = 11.0"
+ },
+ {
+  "tool": "histogram",
+  "check": "mean",
+  "site": 10.00375,
+  "independent": 10.00375,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "histogram",
+  "check": "median",
+  "site": 10.005,
+  "independent": 10.005,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "histogram",
+  "check": "std",
+  "site": 0.019307,
+  "independent": 0.019307,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "histogram",
+  "check": "skewness (bias-corrected)",
+  "site": -0.047466,
+  "independent": -0.047466,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "histogram",
+  "check": "kurtosis (excess, bias-corrected)",
+  "site": 0.08354,
+  "independent": 0.08354,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "histogram",
+  "check": "normality_p (Shapiro-Wilk)",
+  "site": 0.489286,
+  "independent": 0.489286,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "histogram",
+  "check": "bin counts sum",
+  "site": 40,
+  "independent": 40,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "interrelationship",
+  "check": "factors",
+  "site": 7,
+  "independent": 7,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "interrelationship",
+  "check": "links",
+  "site": 8,
+  "independent": 8,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "interrelationship",
+  "check": "key_driver (max out)",
+  "site": "Unclear work standards",
+  "independent": "Unclear work standards",
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "interrelationship",
+  "check": "key_outcome (max in)",
+  "site": "High scrap",
+  "independent": "High scrap",
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "tree",
+  "check": "nodes",
+  "site": 9,
+  "independent": 9,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "tree",
+  "check": "levels",
+  "site": 3,
+  "independent": 3,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "tree",
+  "check": "leaves",
+  "site": 5,
+  "independent": 5,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "matrix",
+  "check": "links",
+  "site": 7,
+  "independent": 7,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "matrix",
+  "check": "strongest_row",
+  "site": "Wrong quantity",
+  "independent": "Wrong quantity",
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "matrix",
+  "check": "strongest_column",
+  "site": "Warehouse",
+  "independent": "Warehouse",
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "prioritization-matrix",
+  "check": "best_option",
+  "site": "Retrain operators",
+  "independent": "Retrain operators",
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "prioritization-matrix",
+  "check": "best_score",
+  "site": 7,
+  "independent": 7.0,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "prioritization-matrix",
+  "check": "margin",
+  "site": 0.545455,
+  "independent": 0.545455,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "benchmarking",
+  "check": "gap First-pass yield",
+  "site": -5.71,
+  "independent": -5.71,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "benchmarking",
+  "check": "gap Customer PPM",
+  "site": -300,
+  "independent": -300.0,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "benchmarking",
+  "check": "gap OEE",
+  "site": -13.41,
+  "independent": -13.41,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "benchmarking",
+  "check": "gap On-time delivery",
+  "site": 0.82,
+  "independent": 0.82,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "benchmarking",
+  "check": "gap Changeover time",
+  "site": -144.44,
+  "independent": -144.44,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "voc-surveys",
+  "check": "overall_mean",
+  "site": 3.35,
+  "independent": 3.35,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "voc-surveys",
+  "check": "overall_top_box %",
+  "site": 50,
+  "independent": 50.0,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "voc-surveys",
+  "check": "Product quality mean",
+  "site": 4.3,
+  "independent": 4.3,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "voc-surveys",
+  "check": "Ease of ordering mean",
+  "site": 4,
+  "independent": 4.0,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "voc-surveys",
+  "check": "Delivery on time mean",
+  "site": 2.6,
+  "independent": 2.6,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "voc-surveys",
+  "check": "Problem resolution mean",
+  "site": 2.5,
+  "independent": 2.5,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "kano",
+  "check": "Parts arrive undam A",
+  "site": 0,
+  "independent": 0,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "kano",
+  "check": "Parts arrive undam O",
+  "site": 1,
+  "independent": 1,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "kano",
+  "check": "Parts arrive undam M",
+  "site": 4,
+  "independent": 4,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "kano",
+  "check": "Parts arrive undam I",
+  "site": 0,
+  "independent": 0,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "kano",
+  "check": "Parts arrive undam R",
+  "site": 0,
+  "independent": 0,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "kano",
+  "check": "Parts arrive undam Q",
+  "site": 0,
+  "independent": 0,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "kano",
+  "check": "Parts arrive undam better",
+  "site": 0.2,
+  "independent": 0.2,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "kano",
+  "check": "Parts arrive undam worse",
+  "site": -1,
+  "independent": -1.0,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "kano",
+  "check": "Online order track A",
+  "site": 3,
+  "independent": 3,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "kano",
+  "check": "Online order track O",
+  "site": 1,
+  "independent": 1,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "kano",
+  "check": "Online order track M",
+  "site": 0,
+  "independent": 0,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "kano",
+  "check": "Online order track I",
+  "site": 1,
+  "independent": 1,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "kano",
+  "check": "Online order track R",
+  "site": 0,
+  "independent": 0,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "kano",
+  "check": "Online order track Q",
+  "site": 0,
+  "independent": 0,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "kano",
+  "check": "Online order track better",
+  "site": 0.8,
+  "independent": 0.8,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "kano",
+  "check": "Online order track worse",
+  "site": -0.2,
+  "independent": -0.2,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "kano",
+  "check": "Shorter lead time A",
+  "site": 1,
+  "independent": 1,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "kano",
+  "check": "Shorter lead time O",
+  "site": 3,
+  "independent": 3,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "kano",
+  "check": "Shorter lead time M",
+  "site": 1,
+  "independent": 1,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "kano",
+  "check": "Shorter lead time I",
+  "site": 0,
+  "independent": 0,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "kano",
+  "check": "Shorter lead time R",
+  "site": 0,
+  "independent": 0,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "kano",
+  "check": "Shorter lead time Q",
+  "site": 0,
+  "independent": 0,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "kano",
+  "check": "Shorter lead time better",
+  "site": 0.8,
+  "independent": 0.8,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "kano",
+  "check": "Shorter lead time worse",
+  "site": -0.8,
+  "independent": -0.8,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "kano",
+  "check": "Branded packaging A",
+  "site": 1,
+  "independent": 1,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "kano",
+  "check": "Branded packaging O",
+  "site": 0,
+  "independent": 0,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "kano",
+  "check": "Branded packaging M",
+  "site": 0,
+  "independent": 0,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "kano",
+  "check": "Branded packaging I",
+  "site": 4,
+  "independent": 4,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "kano",
+  "check": "Branded packaging R",
+  "site": 0,
+  "independent": 0,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "kano",
+  "check": "Branded packaging Q",
+  "site": 0,
+  "independent": 0,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "kano",
+  "check": "Branded packaging better",
+  "site": 0.2,
+  "independent": 0.2,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "kano",
+  "check": "Branded packaging worse",
+  "site": 0,
+  "independent": 0.0,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "fta",
+  "check": "top_probability",
+  "site": 0.028735,
+  "independent": 0.028735,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "fta",
+  "check": "minimal cut sets",
+  "site": 4,
+  "independent": 4,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "fta",
+  "check": "single points",
+  "site": 3,
+  "independent": 3,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "eta",
+  "check": "paths",
+  "site": 8,
+  "independent": 8,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "eta",
+  "check": "all_fail_frequency",
+  "site": 5e-05,
+  "independent": 5e-05,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "eta",
+  "check": "safe_share %",
+  "site": 83.79,
+  "independent": 83.79,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "risk-matrix",
+  "check": "score Resin price increase",
+  "site": 20,
+  "independent": 20,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "risk-matrix",
+  "check": "score Key supplier deliver",
+  "site": 16,
+  "independent": 16,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "risk-matrix",
+  "check": "score Operator injury at p",
+  "site": 10,
+  "independent": 10,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "risk-matrix",
+  "check": "score Customer spec change",
+  "site": 9,
+  "independent": 9,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "risk-matrix",
+  "check": "score Calibration lapse on",
+  "site": 8,
+  "independent": 8,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "risk-matrix",
+  "check": "score IT outage stops MES",
+  "site": 4,
+  "independent": 4,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "risk-matrix",
+  "check": "max_score",
+  "site": 20,
+  "independent": 20,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "dfmea",
+  "check": "max_rpn",
+  "site": 135,
+  "independent": 135,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "dfmea",
+  "check": "mean_rpn",
+  "site": 101.5,
+  "independent": 101.5,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "dfmea",
+  "check": "above_threshold (>100)",
+  "site": 2,
+  "independent": 2,
+  "match": true,
+  "note": "threshold 100 is the tool default"
+ },
+ {
+  "tool": "dfmea",
+  "check": "high_severity (>=9)",
+  "site": 1,
+  "independent": 1,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "qfd",
+  "check": "score Seal compression (mm",
+  "site": 78,
+  "independent": 78.0,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "qfd",
+  "check": "score Closing effort (N)",
+  "site": 55,
+  "independent": 55.0,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "qfd",
+  "check": "score Check-link force (N)",
+  "site": 23,
+  "independent": 23.0,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "qfd",
+  "check": "score Gap uniformity (mm)",
+  "site": 15,
+  "independent": 15.0,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "qfd",
+  "check": "top_share_pct",
+  "site": 45.614035,
+  "independent": 45.614035,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "5s",
+  "check": "overall_pct",
+  "site": 46.666667,
+  "independent": 46.666667,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "5s",
+  "check": "sort_pct",
+  "site": 60,
+  "independent": 60.0,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "5s",
+  "check": "sustain_pct",
+  "site": 26.666667,
+  "independent": 26.666667,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "kanban",
+  "check": "cards Bracket A12",
+  "site": 14,
+  "independent": 14,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "kanban",
+  "check": "max_wip Bracket A12",
+  "site": 840,
+  "independent": 840,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "kanban",
+  "check": "cards Bolt M8",
+  "site": 9,
+  "independent": 9,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "kanban",
+  "check": "max_wip Bolt M8",
+  "site": 9000,
+  "independent": 9000,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "kanban",
+  "check": "cards Housing H3",
+  "site": 24,
+  "independent": 24,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "kanban",
+  "check": "max_wip Housing H3",
+  "site": 288,
+  "independent": 288,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "kanban",
+  "check": "total_cards",
+  "site": 47,
+  "independent": 47,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "smed",
+  "check": "current_changeover_min (internal)",
+  "site": 60,
+  "independent": 60,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "smed",
+  "check": "proposed_changeover_min",
+  "site": 24,
+  "independent": 24.0,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "smed",
+  "check": "reduction_pct",
+  "site": 60,
+  "independent": 60.0,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "kaizen-gemba",
+  "check": "avg_improvement_pct",
+  "site": 63.017544,
+  "independent": 63.017544,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "kaizen-gemba",
+  "check": "improved_items",
+  "site": 5,
+  "independent": 5,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "spaghetti",
+  "check": "distance_per_cycle_m",
+  "site": 82.662109,
+  "independent": 82.662109,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "spaghetti",
+  "check": "longest_leg_m",
+  "site": 13.601471,
+  "independent": 13.601471,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "vsm",
+  "check": "takt_time_s",
+  "site": 58.695652,
+  "independent": 58.695652,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "vsm",
+  "check": "lead_time_days",
+  "site": 13.742797,
+  "independent": 13.742797,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "vsm",
+  "check": "value_added_s",
+  "site": 188,
+  "independent": 188,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "vsm",
+  "check": "pce_pct",
+  "site": 0.025333,
+  "independent": 0.025333,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "vsm",
+  "check": "bottleneck_ct_s",
+  "site": 62,
+  "independent": 62.0,
+  "match": true,
+  "note": ""
+ },
+ {
+  "tool": "vsm",
+  "check": "total_wip",
+  "site": 12640,
+  "independent": 12640,
+  "match": true,
+  "note": ""
+ }
+]

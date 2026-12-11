@@ -1,0 +1,282 @@
+{
+"pareto": {
+"categories_count": 10,
+"total": 950,
+"vital_few_count": 3,
+"vital_few_share_pct": 80,
+"top_share_pct": 34.7,
+"threshold": 80
+},
+"checksheets": {
+"total": 124,
+"categories": 4,
+"periods": 5,
+"top_category": "Scratch"
+},
+"control-charts-variables": {
+"chart_type": "xbar_r",
+"subgroups": 12,
+"subgroup_size": 5,
+"center_line": 10.0085,
+"ucl": 10.033014,
+"lcl": 9.983986,
+"sigma_within": 0.018272,
+"signals": 1
+},
+"control-charts-attributes": {
+"chart_type": "p",
+"samples": 20,
+"center_line": 0.029639,
+"ucl": 0.055077,
+"signals": 1
+},
+"histogram": {
+"n": 40,
+"mean": 10.00375,
+"median": 10.005,
+"std": 0.019307,
+"min": 9.96,
+"max": 10.05,
+"skewness": -0.047466,
+"kurtosis": 0.08354,
+"normality_p": 0.489286
+},
+"scatter": {
+"n": 12,
+"pearson_r": 0.98022,
+"r_squared": 0.960831,
+"p_value": 2.30677e-08,
+"spearman_rho": 0.979021,
+"slope": 0.049091
+},
+"box-plot": {
+"groups": 3,
+"n": 24,
+"outliers": 1
+},
+"process-capability": {
+"n": 40,
+"mean": 10.00375,
+"sigma_within": 0.023868,
+"sigma_overall": 0.019307,
+"cp": 1.396571,
+"cpk": 1.3442,
+"pp": 1.726498,
+"ppk": 1.661755,
+"cpm": 1.694825,
+"ppm_within": 34.487569,
+"ppm_overall": 0.347949,
+"ppm_observed": 0
+},
+"doe": {
+"runs": 16,
+"factors": 3,
+"replicates": 2,
+"mean_response": 64.25,
+"largest_effect": "Temperature"
+},
+"hypothesis-testing": {
+"test": "welch_t",
+"mean_a": 12.05,
+"mean_b": 12.69,
+"difference": -0.64,
+"t": -6.813825,
+"df": 17.910905,
+"p_value": 2.28357e-06,
+"ci_low": -0.837403,
+"ci_high": -0.442597,
+"effect_size": -3.047235,
+"mann_whitney_p": 0.000205
+},
+"regression": {
+"n": 12,
+"intercept": -6.819697,
+"slope": 0.049091,
+"r_squared": 0.960831,
+"p_value": 2.30677e-08,
+"std_error": 0.187407,
+"slope_ci_low": 0.042107,
+"slope_ci_high": 0.056075,
+"prediction": 3.587576,
+"prediction_low": 3.151823,
+"prediction_high": 4.023329
+},
+"anova": {
+"groups": 3,
+"n": 24,
+"f": 6.258364,
+"p_value": 0.00738,
+"eta_squared": 0.373447,
+"levene_p": 0.505205
+},
+"run-chart": {
+"points": 20,
+"median": 36.5,
+"runs": 2,
+"expected_runs": 11,
+"shifts": 2,
+"trends": 1
+},
+"acceptance-sampling": {
+"sample_size": 125,
+"acceptance_number": 3,
+"pa_aql": 96.255094,
+"producer_risk": 3.744906,
+"pa_ltpd": 12.37847,
+"consumer_risk": 12.37847,
+"aoql": 1.45718,
+"aoql_at": 2.343325,
+"model": "binomial"
+},
+"interrelationship": {
+"factors": 7,
+"links": 8,
+"key_driver": "Unclear work standards",
+"key_outcome": "High scrap"
+},
+"tree": {
+"nodes": 9,
+"levels": 3,
+"leaves": 5
+},
+"matrix": {
+"row_items": 3,
+"column_items": 3,
+"links": 7,
+"strongest_row": "Wrong quantity",
+"strongest_column": "Warehouse"
+},
+"prioritization-matrix": {
+"options": 3,
+"criteria": 4,
+"best_option": "Retrain operators",
+"best_score": 7,
+"margin": 0.545455
+},
+"arrow-diagram": {
+"project_duration": 17,
+"activities": 8,
+"critical_count": 5,
+"critical_path": "A → B → D → F → H"
+},
+"benchmarking": {
+"metrics": 5,
+"ahead": 0,
+"par": 1,
+"behind": 4
+},
+"voc-surveys": {
+"questions": 4,
+"respondents": 10,
+"overall_mean": 3.35,
+"overall_top_box": 50
+},
+"kano": {
+"requirements": 4,
+"responses": 20,
+"count_M": 1,
+"count_O": 1,
+"count_A": 1
+},
+"fta": {
+"top_probability": 0.028735,
+"basic_events": 5,
+"cut_sets": 4,
+"single_points": 3
+},
+"eta": {
+"initiating_frequency": 0.5,
+"barriers": 3,
+"paths": 8,
+"all_fail_frequency": 5e-05,
+"safe_share": 83.79
+},
+"risk-matrix": {
+"risks": 6,
+"critical_count": 1,
+"high_count": 2,
+"medium_count": 2,
+"low_count": 1,
+"max_score": 20
+},
+"dfmea": {
+"failure_modes": 4,
+"max_rpn": 135,
+"mean_rpn": 101.5,
+"above_threshold": 2,
+"high_severity": 1,
+"actions_needed": 2,
+"missing_actions": 1
+},
+"pfmea": {
+"failure_modes": 5,
+"max_rpn": 216,
+"mean_rpn": 118.6,
+"above_threshold": 4,
+"high_severity": 1,
+"actions_needed": 4,
+"missing_actions": 2
+},
+"qfd": {
+"requirements": 4,
+"characteristics": 4,
+"top_characteristic": "Seal compression (mm)",
+"top_share_pct": 45.614035
+},
+"5s": {
+"overall_pct": 46.666667,
+"areas": 3,
+"weakest_s": "sustain",
+"sort_pct": 60,
+"set_pct": 46.666667,
+"shine_pct": 66.666667,
+"standardize_pct": 33.333333,
+"sustain_pct": 26.666667
+},
+"vsm": {
+"takt_time_s": 58.695652,
+"lead_time_days": 13.742797,
+"value_added_s": 188,
+"pce_pct": 0.025333,
+"bottleneck": "Assembly I",
+"bottleneck_ct_s": 62,
+"total_wip": 12640,
+"operators": 6
+},
+"visual-management-kanban": {
+"parts": 3,
+"total_cards": 47,
+"total_max_wip": 10128
+},
+"smed": {
+"current_changeover_min": 60,
+"proposed_changeover_min": 24,
+"reduction_pct": 60,
+"external_min": 6,
+"hours_saved_per_year": 300
+},
+"kaizen-gemba": {
+"observations": 6,
+"top_waste": "motion",
+"avg_improvement_pct": 63.017544,
+"improved_items": 5
+},
+"tpm-metrics": {
+"oee_pct": 73.565432,
+"availability_pct": 88.962963,
+"performance_pct": 84.861227,
+"quality_pct": 97.444032,
+"mtbf_min": 150.125,
+"mttr_min": 13.75
+},
+"spaghetti-diagram": {
+"stops": 8,
+"locations": 5,
+"distance_per_cycle_m": 98,
+"distance_per_day_m": 3920,
+"distance_per_day_km": 3.92,
+"walking_min_per_day": 54.444444,
+"backtracks": 3,
+"longest_leg_m": 17
+}
+}
